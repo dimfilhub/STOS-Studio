@@ -12,9 +12,10 @@ const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'stos-project-'));
 test('createProject writes main.stos, settings and .gitignore', () => {
     const root = createProject(tempDir(), 'Space Game');
     assert.equal(path.basename(root), 'Space Game');
-    assert.deepEqual(fs.readdirSync(root).sort(), ['.gitignore', '.vscode', 'main.stos']);
+    assert.deepEqual(fs.readdirSync(root).sort(), ['.gitignore', '.vscode', 'art', 'assets', 'main.stos', 'stos-toolkit.json']);
     const settings = JSON.parse(fs.readFileSync(path.join(root, '.vscode', 'settings.json'), 'utf8'));
     assert.equal(settings['stosStudio.sourceFile'], 'main.stos');
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'stos-toolkit.json'), 'utf8')), { version: 1, items: [] });
     assert.match(fs.readFileSync(path.join(root, '.gitignore'), 'utf8'), /^\/hatari\/hd\/$/m);
 });
 

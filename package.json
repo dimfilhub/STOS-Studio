@@ -14,6 +14,9 @@
 		"url": "https://github.com/dimfilhub/STOS-Studio/issues"
 	},
 	"homepage": "https://github.com/dimfilhub/STOS-Studio#readme",
+	"sponsor": {
+		"url": "https://ko-fi.com/dimfil"
+	},
 	"icon": "images/icon.png",
 	"engines": {
 		"vscode": "^1.74.0"
@@ -116,6 +119,11 @@
 				"category": "STOS Studio"
 			},
 			{
+				"command": "stosStudio.openBankFromLine",
+				"title": "Open sprite bank on this line (STOS-Toolkit)",
+				"category": "STOS Studio"
+			},
+			{
 				"command": "stosStudio.openWorkbench",
 				"title": "Open workbench (STOS-Toolkit)",
 				"category": "STOS Studio"
@@ -144,6 +152,13 @@
 					"group": "navigation@2"
 				}
 			],
+			"editor/context": [
+				{
+					"command": "stosStudio.openBankFromLine",
+					"when": "stosStudio.toolkitConfigured && resourceLangId == stos",
+					"group": "navigation"
+				}
+			],
 			"explorer/context": [
 				{
 					"command": "stosStudio.openWorkbench",
@@ -157,6 +172,10 @@
 				}
 			],
 			"commandPalette": [
+				{
+					"command": "stosStudio.openBankFromLine",
+					"when": "stosStudio.toolkitConfigured && editorLangId == stos"
+				},
 				{
 					"command": "stosStudio.openSpriteEditor",
 					"when": "stosStudio.toolkitConfigured"

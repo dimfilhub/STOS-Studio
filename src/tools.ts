@@ -8,7 +8,8 @@ import * as os from 'os';
 import { spawn } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
-import { checkToolkit, spriteEditorCommand, SPRITE_FILE, WORKBENCH_FILE, workbenchCommand, MANIFEST, toolkitBuildCommand, runToolkitCommand, buildOutcome } from './toolkit';
+import { createHash } from 'crypto';
+import { checkToolkit, bankNameInLine, bankInfoCommand, readBankInfo, firstBankName, spriteArgumentAt, BankInfo, BankSprite, spriteEditorCommand, SPRITE_FILE, WORKBENCH_FILE, workbenchCommand, MANIFEST, toolkitBuildCommand, runToolkitCommand, buildOutcome } from './toolkit';
 import { saveUserSetting, startFolder, UNTRUSTED } from './tasks';
 
 const SECTION = 'stosStudio';
@@ -77,6 +78,90 @@ export async function openSpriteEditor(uri?: vscode.Uri): Promise<void> {
 }
 
 /**
+ * "Open sprite bank on this line": the cursor line of a .stos file names a bank (`load "BALLS.MBK",1`);
+ * find that file in the project and open it in the sprite editor.
+ */
+export async function openBankFromLine(): Promise<void> {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) { return; }
+    const name = bankNameInLine(editor.document.lineAt(editor.selection.active.line).text);
+    if (!name) { void vscode.window.showInformationMessage('No .MBK or .SPR file name in quotes on this line.'); return; }
+    const found = await findBankFile(name);
+    if (!found) { void vscode.window.showErrorMessage(`${name} is not in this project (build the graphics first?)`); return; }
+    await openSpriteEditor(found);
+}
+
+/** The project file with this name (case ignored). shortcut: .mbk/.spr in lower or upper case only, the first match. */
+async function findBankFile(name: string): Promise<vscode.Uri | undefined> {
+    const found = await vscode.workspace.findFiles('**/*.{mbk,spr,MBK,SPR}', '**/{node_modules,hatari,.git}/**');
+    return found.find(u => path.basename(u.fsPath).toLowerCase() === name.toLowerCase());
+}
+
+// ---- sprite hints: hover and suggestions for the image number of SPRITE n,x,y,p ----
+
+const bankCache = new Map<string, { stamp: number; info: BankInfo }>();
+
+/** The sprites of the bank the program loads, from the Toolkit (cached until the bank file changes). */
+async function bankOfProgram(document: vscode.TextDocument): Promise<BankInfo | undefined> {
+    if (!vscode.workspace.isTrusted) { return undefined; }
+    const name = firstBankName(Array.from({ length: document.lineCount }, (_, i) => document.lineAt(i).text));
+    const uri = name ? await findBankFile(name) : undefined;
+    if (!uri) { return undefined; }
+    const stamp = fs.statSync(uri.fsPath).mtimeMs;
+    const cached = bankCache.get(uri.fsPath);
+    if (cached && cached.stamp === stamp) { return cached.info; }
+    try {
+        const folder = path.join(os.tmpdir(), 'stos-studio-sprites', createHash('sha1').update(uri.fsPath).digest('hex').slice(0, 8));
+        const info = await readBankInfo(bankInfoCommand(toolkitSetting(), uri.fsPath, folder), spawn);
+        if (info) { bankCache.set(uri.fsPath, { stamp, info }); }
+        return info;
+    } catch { return undefined; }                    // no Toolkit set: no hints
+}
+
+/** "Sprite 3: 32x32, hot spot 16,31" and the picture, enlarged (small sprites are hard to see). */
+function spriteMarkdown(s: BankSprite): vscode.MarkdownString {
+    const md = new vscode.MarkdownString(`**Sprite ${s.number}**: ${s.width}x${s.height}, hot spot ${s.hot_x},${s.hot_y}`);
+    if (s.preview && fs.existsSync(s.preview)) {
+        const png = fs.readFileSync(s.preview).toString('base64');
+        md.supportHtml = true;
+        md.appendMarkdown(`\n\n<img src="data:image/png;base64,${png}" width="${Math.min(s.width * 3, 240)}">`);
+    }
+    return md;
+}
+
+function registerSpriteHints(context: vscode.ExtensionContext): void {
+    context.subscriptions.push(
+        vscode.languages.registerHoverProvider('stos', {
+            async provideHover(document, position) {
+                const arg = spriteArgumentAt(document.lineAt(position.line).text, position.character);
+                const shown = arg?.value ?? arg?.startsAt;         // a plain number, or the number an expression starts with
+                if (!arg || arg.index !== 3 || shown === undefined) { return undefined; }
+                const sprite = (await bankOfProgram(document))?.sprites.find(s => s.number === shown);
+                if (!sprite) { return undefined; }
+                const md = spriteMarkdown(sprite);
+                if (arg.value === undefined) {                       // an expression: the value is only known when the program runs
+                    md.value = `The image number is worked out when the program runs; it starts at sprite ${shown}.\n\n${md.value}`;
+                }
+                return new vscode.Hover(md, new vscode.Range(position.line, arg.start, position.line, arg.end));
+            },
+        }),
+        vscode.languages.registerCompletionItemProvider('stos', {
+            async provideCompletionItems(document, position) {
+                const arg = spriteArgumentAt(document.lineAt(position.line).text, position.character);
+                if (!arg || arg.index !== 3) { return undefined; }
+                const info = await bankOfProgram(document);
+                return info?.sprites.map(s => {
+                    const item = new vscode.CompletionItem(String(s.number), vscode.CompletionItemKind.Value);
+                    item.detail = `${s.width}x${s.height}, hot spot ${s.hot_x},${s.hot_y}`;
+                    item.documentation = spriteMarkdown(s);
+                    item.sortText = String(s.number).padStart(5, '0');
+                    return item;
+                });
+            },
+        }, ','));
+}
+
+/**
  * "Open workbench": starts the Toolkit's workbench window on the open project (it asks there before creating
  * anything) and does not wait for it. A file right-clicked in the Explorer is opened in it.
  */
@@ -142,6 +227,7 @@ async function buildGraphics(status: boolean): Promise<void> {
 }
 
 export function registerTools(context: vscode.ExtensionContext): void {
+    registerSpriteHints(context);
     updateContext();
     updateProjectContext();
     const watcher = vscode.workspace.createFileSystemWatcher('**/' + MANIFEST);
@@ -153,5 +239,6 @@ export function registerTools(context: vscode.ExtensionContext): void {
         vscode.commands.registerCommand('stosStudio.graphicsStatus', () => buildGraphics(true)),
         vscode.workspace.onDidChangeConfiguration(e => { if (e.affectsConfiguration(`${SECTION}.toolkitFolder`)) { updateContext(); } }),
         vscode.commands.registerCommand('stosStudio.selectToolkitFolder', selectToolkitFolder),
-        vscode.commands.registerCommand('stosStudio.openSpriteEditor', openSpriteEditor));
+        vscode.commands.registerCommand('stosStudio.openSpriteEditor', openSpriteEditor),
+        vscode.commands.registerCommand('stosStudio.openBankFromLine', openBankFromLine));
 }

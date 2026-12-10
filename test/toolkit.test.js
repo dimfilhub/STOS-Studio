@@ -182,3 +182,46 @@ test('WORKBENCH_FILE: banks, screens and pictures, any case', () => {
     for (const f of ['a.mbk', 'B.PNG', 'x.jpg', 'x.jpeg', 'a.pi1', 'a.NEO', 'a.pac', 'a.spr']) { assert.ok(toolkit.WORKBENCH_FILE.test(f), f); }
     for (const f of ['main.stos', 'a.pngx', 'png']) { assert.ok(!toolkit.WORKBENCH_FILE.test(f), f); }
 });
+
+test('bankNameInLine finds the bank file named in a line', () => {
+    assert.equal(toolkit.bankNameInLine('load "BALLS.MBK",1'), 'BALLS.MBK');
+    assert.equal(toolkit.bankNameInLine('10 load "C:\\CODE\\ship.spr" : reserve'), 'ship.spr');
+    assert.equal(toolkit.bankNameInLine('load "title.pi1",5'), undefined);
+    assert.equal(toolkit.bankNameInLine('print "hello"'), undefined);
+});
+
+test('spriteArgumentAt finds the image number of SPRITE n,x,y,p', () => {
+    const line = '30 sprite 1,100,50,3 : sprite off 1';
+    const at = line.indexOf('3 :');
+    assert.deepEqual(toolkit.spriteArgumentAt(line, at), { index: 3, value: 3, startsAt: undefined, start: at, end: at + 2 });
+    assert.equal(toolkit.spriteArgumentAt(line, line.indexOf('100')).index, 1);
+    assert.equal(toolkit.spriteArgumentAt('sprite 1,2,3,n', 13).value, undefined);       // a variable
+    const calc = toolkit.spriteArgumentAt('sprite 3,qx,12,11+int(ft/4) mod 2', 20);       // an expression that starts with a number
+    assert.equal(calc.value, undefined);
+    assert.equal(calc.startsAt, 11);
+    assert.equal(toolkit.spriteArgumentAt('sprite 1,2,3,n+1', 13).startsAt, undefined);   // starts with a variable: unknown
+    assert.equal(toolkit.spriteArgumentAt('sprite 1,2,x(2,3),', 18).index, 3);            // commas inside brackets
+    assert.equal(toolkit.spriteArgumentAt('sprite off 1', 11), undefined);                // sprite on / off
+    assert.equal(toolkit.spriteArgumentAt('print x sprite(1)', 15), undefined);           // x sprite(n) is not SPRITE
+    assert.equal(toolkit.spriteArgumentAt('sprite 1,2,3,4 : print 5', 22), undefined);    // after the statement
+});
+
+test('firstBankName skips comments and takes the first load of a bank', () => {
+    const lines = ["' load \"OLD.MBK\"", '10 rem load "OLD2.MBK"', 'print "hi"', 'load "C:\\CODE\\SPRITES.MBK"', 'load "X.MBK"'];
+    assert.equal(toolkit.firstBankName(lines), 'SPRITES.MBK');
+    assert.equal(toolkit.firstBankName(['cls']), undefined);
+});
+
+test('readBankInfo reads the JSON the Toolkit prints and gives undefined on failure', async () => {
+    const { EventEmitter } = require('node:events');
+    const fake = (out, code) => () => {
+        const child = new EventEmitter(); child.stdout = new EventEmitter(); child.stderr = new EventEmitter();
+        setImmediate(() => { child.stdout.emit('data', out); child.emit('close', code); });
+        return child;
+    };
+    const cmd = { command: 'x', args: [], cwd: '.' };
+    const json = JSON.stringify({ file: 'a', sprites: [{ number: 1, width: 16, height: 16, hot_x: 0, hot_y: 0 }], palette: [] }, null, 2);
+    assert.equal((await toolkit.readBankInfo(cmd, fake(json, 0))).sprites.length, 1);
+    assert.equal(await toolkit.readBankInfo(cmd, fake(json, 1)), undefined);
+    assert.equal(await toolkit.readBankInfo(cmd, fake('not json', 0)), undefined);
+});

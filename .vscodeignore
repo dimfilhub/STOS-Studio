@@ -7,8 +7,10 @@ out/**/*.map
 tsconfig.json
 node_modules/**
 *.vsix
-CLAUDE.md
-TODO.md
+*.md
+!README.md
+!CHANGELOG.md
 .gitignore
 samples/**
 images/screenshot.png
+.github/**

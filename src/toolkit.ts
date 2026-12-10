@@ -12,6 +12,82 @@ import { expandHome } from './build';
 /** Files the sprite editor can open (STOS sprite banks). */
 export const SPRITE_FILE = /\.(mbk|spr)$/i;
 
+/**
+ * The sprite bank file named in a line of code, for example `load "C:\\CODE\\BALLS.MBK",1` gives "BALLS.MBK".
+ * Only the file name is returned (the folder on the emulated drive is not a folder of the project).
+ */
+export function bankNameInLine(line: string): string | undefined {
+    const quoted = /"([^"]*\.(?:mbk|spr))"/i.exec(line);
+    return quoted ? quoted[1].split(/[\\/:]/).pop() : undefined;
+}
+
+/** One sprite of a bank, as `stos-toolkit bank-info` prints it. */
+export interface BankSprite { number: number; width: number; height: number; hot_x: number; hot_y: number; preview?: string; }
+export interface BankInfo { file: string; sprites: BankSprite[]; palette: string[]; }
+
+/** The command "stos-toolkit bank-info <file> --preview <folder>" (the sprites as JSON, one PNG each in the folder). */
+export function bankInfoCommand(toolkitSetting: string, file: string, previewFolder: string): ToolCommand {
+    const folder = checkToolkit(toolkitSetting);
+    return { command: toolkitPython(folder)!, args: ['-m', 'stos_toolkit', 'bank-info', file, '--preview', previewFolder], cwd: folder };
+}
+
+/** Run bank-info and read its JSON; undefined if it fails or prints something else. */
+export async function readBankInfo(cmd: ToolCommand, spawnFn: SpawnFn): Promise<BankInfo | undefined> {
+    const lines: string[] = [];
+    if (await runToolkitCommand(cmd, l => lines.push(l), spawnFn) !== 0) { return undefined; }
+    try {
+        const info = JSON.parse(lines.join('\n'));
+        return Array.isArray(info?.sprites) ? info : undefined;
+    } catch { return undefined; }
+}
+
+/** The first line of the program that loads a sprite bank (not a comment): the bank STOS takes the sprites from. */
+export function firstBankName(lines: string[]): string | undefined {
+    for (const line of lines) {
+        if (/^\s*(\d+\s*)?('|rem\b)/i.test(line)) { continue; }
+        const name = bankNameInLine(line);
+        if (name) { return name; }
+    }
+    return undefined;
+}
+
+/**
+ * Where is `character` in a `sprite n,x,y,p` statement on this line? Returns the argument number (0-based) and, if
+ * that argument is a plain whole number, the number with its position. The fourth argument (index 3) is the
+ * sprite image number. shortcut: finds "sprite" even inside a string, and splits at commas outside brackets only;
+ * fine for real code, refine if hints appear where they should not.
+ */
+export function spriteArgumentAt(line: string, character: number): { index: number; value?: number; startsAt?: number; start: number; end: number } | undefined {
+    for (const m of line.matchAll(/(?<![\w$#.])sprite[ \t]+(?!on\b|off\b)/gi)) {
+        const first = m.index! + m[0].length;
+        let last = line.length;                                    // the statement ends at ":" or a comment
+        for (let i = first, quote = false; i < line.length; i++) {
+            if (line[i] === '"') { quote = !quote; }
+            if (!quote && (line[i] === ':' || line[i] === "'")) { last = i; break; }
+        }
+        if (character < first || character > last) { continue; }
+        let index = 0;
+        let start = first;
+        let depth = 0;
+        for (let i = first; i <= last; i++) {
+            const ch = i < last ? line[i] : ',';                   // the end closes the last argument
+            if (ch === '(') { depth++; }
+            if (ch === ')') { depth--; }
+            if (ch === ',' && depth === 0) {
+                if (character <= i) {
+                    const text = line.slice(start, i);
+                    const number = /^\s*(\d+)\s*$/.exec(text);
+                    const lead = /^\s*(\d+)\s*\+/.exec(text);               // "11+x": a number plus something computed
+                    return { index, value: number ? Number(number[1]) : undefined, startsAt: lead ? Number(lead[1]) : undefined, start, end: i };
+                }
+                index++;
+                start = i + 1;
+            }
+        }
+    }
+    return undefined;
+}
+
 /** Files the workbench can open: sprite banks, ST screens and pictures. */
 export const WORKBENCH_FILE = /\.(mbk|spr|png|jpe?g|pi1|neo|pac)$/i;
 

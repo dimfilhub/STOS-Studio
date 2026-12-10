@@ -66,7 +66,7 @@ If you already installed the `.vsix`, uninstall it and install again from Open V
 2. Command palette (Shift+Cmd+P), **STOS Studio: Select Hatari...** (on macOS pick `Hatari.app`), then
    **Select TOS image...** and **Select STOS folder...** (the folder with `BASIC208.TOS`). These are saved once
    for all projects.
-3. **STOS Studio: New STOS project...**: choose a folder and a name. The project opens with a small `main.stos`.
+3. **STOS Studio: New STOS project...**: choose a folder and a name. The project opens with a small `main.stos`, plus `art/` (your pictures) and `assets/` (built files) for the Toolkit.
 4. Press the play button at the top right of the editor (**Build and run in Hatari**). The first Run copies your
    STOS onto the project's drive (`hatari/hd/STOS`); later Runs only copy the program (`hatari/hd/CODE/MAIN.ASC`, i.e. `C:\CODE\MAIN.ASC`).
 
@@ -94,10 +94,12 @@ mode 0 : cls
 |---|---|
 | Build (also Shift+Cmd+B) | `.stos` -> numbered `.asc` |
 | Build and run in Hatari | builds; the first time copies your STOS folder to `hatari/hd/STOS`; copies the program to `hatari/hd/CODE/MAIN.ASC` (CR+LF); starts Hatari with STOS |
-| New STOS project... | asks for a folder and a name; writes `main.stos`, `.vscode/settings.json`, `.gitignore`; opens it |
+| New STOS project... | asks for a folder and a name; writes `main.stos`, `.vscode/settings.json`, `.gitignore`, `art/`, `assets/`, `stos-toolkit.json`; opens it |
 | Select Hatari... | file picker; on macOS pick `Hatari.app`; saved in your user settings |
 | Select TOS image... | file picker for the TOS ROM; saved in your user settings |
 | Open sprite editor (STOS-Toolkit) | starts the Toolkit's sprite editor on the file you right-clicked (or the open `.mbk` / `.spr`, or a new bank); only shown once a Toolkit folder is set |
+| *(hover and suggestions)* | with a Toolkit folder set, hover the image number of `sprite n,x,y,p` to see the sprite (for `11+...` it shows sprite 11 as the first frame); typing the fourth value suggests the sprites of the first bank the program loads |
+| Open sprite bank on this line (STOS-Toolkit) | right-click a line like `load "BALLS.MBK",1` in a `.stos` file: opens that bank from the project in the sprite editor |
 | Open workbench (STOS-Toolkit) | starts the Toolkit's workbench on the project (with your `assetsFolder` setting if it is a folder inside the project); on the Explorer menu of banks and pictures it opens that file; shown once a Toolkit folder is set |
 | Build graphics (STOS-Toolkit) | runs only the Toolkit build for the project (output in the "STOS Studio" output); shown once a Toolkit folder is set and the project has `stos-toolkit.json` |
 | Show graphics status (STOS-Toolkit) | lists the manifest's items and whether each is built or out of date, without building |
@@ -145,3 +147,5 @@ copy of STOS, a TOS ROM image and Hatari.
 
 ## Licence
 MIT, see the `LICENSE` file. Copyright (c) 2026 Dimitris Filios.
+
+If STOS Studio is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/dimfil).

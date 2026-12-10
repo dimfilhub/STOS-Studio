@@ -1238,6 +1238,40 @@
 			"manual": 87
 		},
 		{
+			"name": "sprite on",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "STOS",
+			"syntax": [
+				"SPRITE ON"
+			],
+			"doc": [
+				"Switches the sprite routines on, so the sprites you place with SPRITE are drawn and kept up to date automatically.",
+				"",
+				"```stos",
+				"sprite on : sprite 1,160,100,1",
+				"```"
+			],
+			"manual": 87
+		},
+		{
+			"name": "sprite off",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "STOS",
+			"syntax": [
+				"SPRITE OFF [n]"
+			],
+			"doc": [
+				"Takes sprite n off the screen and stops drawing it. Without n all sprites are switched off.",
+				"",
+				"```stos",
+				"sprite off 1",
+				"```"
+			],
+			"manual": 87
+		},
+		{
 			"name": "move x",
 			"kind": "keyword",
 			"category": "Sprites",

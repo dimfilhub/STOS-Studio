@@ -33,11 +33,16 @@ const SETTINGS = {
     'stosStudio.hardDrive': 'hatari/hd',
 };
 
+/** An empty STOS-Toolkit manifest (same as `stos-toolkit build --init`), so the Toolkit tools work at once. */
+const MANIFEST = { version: 1, items: [] };
+
 /** Files git should not keep: the built .asc and the emulated drive (it holds a copy of STOS). */
 const GITIGNORE = `# made by Build
 /stos/
 # the emulated drive: a copy of your STOS and the program to run
 /hatari/hd/
+# the Toolkit's build memory
+/.stos-toolkit/
 .DS_Store
 `;
 
@@ -50,7 +55,7 @@ export function checkProjectName(name: string): string | undefined {
 }
 
 /**
- * Create the project folder `parent/name` with main.stos, .vscode/settings.json and .gitignore.
+ * Create the project folder `parent/name` with main.stos, .vscode/settings.json, .gitignore, art/, assets/ and an empty stos-toolkit.json.
  * Returns the new folder. Refuses a folder that already exists and is not empty.
  */
 export function createProject(parent: string, name: string): string {
@@ -60,7 +65,9 @@ export function createProject(parent: string, name: string): string {
     if (fs.existsSync(root) && fs.readdirSync(root).length > 0) {
         throw new StosError(`${root} already exists and is not empty`);
     }
-    fs.mkdirSync(path.join(root, '.vscode'), { recursive: true });
+    // art = source pictures, assets = what the Toolkit builds and Run copies onto the emulated drive
+    for (const dir of ['.vscode', 'art', 'assets']) { fs.mkdirSync(path.join(root, dir), { recursive: true }); }
+    fs.writeFileSync(path.join(root, 'stos-toolkit.json'), JSON.stringify(MANIFEST, null, 2) + '\n');
     fs.writeFileSync(path.join(root, 'main.stos'), MAIN_STOS);
     fs.writeFileSync(path.join(root, '.vscode', 'settings.json'), JSON.stringify(SETTINGS, null, '\t') + '\n');
     fs.writeFileSync(path.join(root, '.gitignore'), GITIGNORE);

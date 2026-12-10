@@ -7,9 +7,10 @@ Written from the STOS User Guide (Mandarin/Jawx 1988) and the STOS reference car
 repository). Help texts are in own words (the manual is copyrighted); syntax lines follow the
 card or the manual exactly. Nothing comes from the original extension.
 
-**Contents:** 359 entries: every command of the reference card (234 names, checked by a test) and every
+**Contents:** 361 entries: every command of the reference card (234 names, checked by a test) and every
 command of the manual's own index (PDF pages 277-279), plus control-flow words (`then`, `else`, `to`, `step`,
-`as`), `pi`, `true`/`false` and the operators.
+`as`), `pi`, `true`/`false` and the operators, and `sprite on` / `sprite off` (real STOS forms that the manual
+has no heading for; their manual page is that of `sprite`).
 
 ## One entry
 

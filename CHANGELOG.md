@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- A "Sponsor" link to Ko-fi on the extension page.
+- Sprite hints (needs the Toolkit): hover the image number in `sprite n,x,y,p` to see that sprite (an expression such as `11+int(ft/4) mod 2` shows the sprite it starts at, 11), and typing the fourth value suggests the sprites of the bank the program loads.
+- New command "Open sprite bank on this line" (right-click in a `.stos` file): opens the `.MBK` / `.SPR` named on the line in the Toolkit sprite editor.
+- New STOS project also creates `art/`, `assets/` and an empty `stos-toolkit.json`, so the Toolkit tools work at once.
+- Fixed: `sprite on` and `sprite off` no longer get the false warning "SPRITE takes 4 values, found 1" (the command database now has both forms; `sprite 1,100` is still reported).
+
 ## 0.2.2
 - Removed the "Preview" flag from the extension manifest, so the Preview badge is gone.
 

@@ -49,6 +49,13 @@ test('checkParams: the right number of values is fine', () => {
     assert.deepEqual(check('if a then locate 1,2 else locate 3,4'), []);
 });
 
+test('checkParams: "sprite on" and "sprite off" are commands of their own, not SPRITE with one value', () => {
+    assert.deepEqual(check('sprite on', 'sprite off', 'sprite off 1', 'SPRITE ON : sprite 1,160,100,1'), []);
+    assert.deepEqual(check('sprite off 1,2'), ['1:SPRITE OFF takes 0 or 1 values, found 2 (SPRITE OFF [n])']);
+    assert.deepEqual(check('sprite on 1'), ['1:SPRITE ON takes no values, found 1 (SPRITE ON)']);
+    assert.deepEqual(check('sprite 1,100'), ['1:SPRITE takes 4 values, found 2 (SPRITE n,x,y,p)']);   // still checked
+});
+
 test('checkParams: too few and too many values are reported with the syntax', () => {
     assert.deepEqual(check('sprite 1,100'), ['1:SPRITE takes 4 values, found 2 (SPRITE n,x,y,p)']);
     assert.deepEqual(check('locate 1,2,3'), ['1:LOCATE takes 2 values, found 3 (LOCATE x,y)']);
