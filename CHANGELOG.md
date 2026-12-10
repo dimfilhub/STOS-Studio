@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 - A "Sponsor" link to Ko-fi on the extension page.
 - Sprite hints (needs the Toolkit): hover the image number in `sprite n,x,y,p` to see that sprite (an expression such as `11+int(ft/4) mod 2` shows the sprite it starts at, 11), and typing the fourth value suggests the sprites of the bank the program loads.
 - New command "Open sprite bank on this line" (right-click in a `.stos` file): opens the `.MBK` / `.SPR` named on the line in the Toolkit sprite editor.
