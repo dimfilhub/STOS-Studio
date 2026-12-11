@@ -11,6 +11,13 @@ You provide yourself: STOS, Hatari, a TOS ROM image. Nothing of those is include
 
 ![A .stos program in VS Code and the result running in Hatari](images/screenshot.png)
 
+## Example project
+[MYTH INVADERS](https://github.com/dimfilhub/MythInvaders) is a small game made with STOS Studio and the STOS Toolkit: a hoplite against the
+monsters of Greek myth. Its code is written to be read, and a step-by-step tutorial walks through it. Open the
+folder in VS Code and press Run.
+
+[![MYTH INVADERS running in Hatari](https://raw.githubusercontent.com/dimfilhub/MythInvaders/main/docs/img/gameplay.png)](https://github.com/dimfilhub/MythInvaders)
+
 ## Install
 Download the latest `.vsix` from the [Releases page](https://github.com/dimfilhub/STOS-Studio/releases), then run
 `code --install-extension stos-studio-<version>.vsix`, or in VS Code: Extensions -> ... -> Install from VSIX.
