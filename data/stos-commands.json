@@ -1,5 +1,5 @@
 {
-	"$comment": "STOS command database, written from the STOS User Guide (Mandarin/Jawx 1988) and the reference card in own words. Format: docs/commands.md.",
+	"$comment": "STOS command database, written from the STOS User Guide (Mandarin/Jawx 1988) and the reference card in own words. Format: docs/commands.md. Extension commands (every entry whose source is not STOS) were added from Stephen Earl's STOS Buddy data, with his permission.",
 	"commands": [
 		{
 			"name": "auto",
@@ -6236,6 +6236,5442 @@
 				"```"
 			],
 			"manual": 45
+		},
+		{
+			"name": "sound init",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SOUND INIT"
+			],
+			"doc": [
+				"Kills any existing sounds and prepares the sound chip for use by the sampler instructions.",
+				"",
+				"```stos",
+				"sound init",
+				"```"
+			]
+		},
+		{
+			"name": "samplay",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMPLAY n"
+			],
+			"doc": [
+				"Play a sample from the current memory bank. n is the sample number from 1-32.",
+				"",
+				"```stos",
+				"samplay 2",
+				"```"
+			]
+		},
+		{
+			"name": "samstop",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMSTOP"
+			],
+			"doc": [
+				"Stops playing a sample.",
+				"",
+				"```stos",
+				"samstop",
+				"```"
+			]
+		},
+		{
+			"name": "samspeed auto",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMSPEED AUTO"
+			],
+			"doc": [
+				"Automatically selects the appropriate sample speed for the current sample.",
+				"",
+				"```stos",
+				"samspeed auto",
+				"```"
+			]
+		},
+		{
+			"name": "samspeed manual",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMSPEED MANUAL"
+			],
+			"doc": [
+				"Sets the sample rate to manual mode.",
+				"",
+				"```stos",
+				"samspeed manual",
+				"```"
+			]
+		},
+		{
+			"name": "samspeed",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMSPEED freq"
+			],
+			"doc": [
+				"Set the sample frequency for Maestro samples in kHz. freq is from 5-22. The default is 10.",
+				"",
+				"```stos",
+				"samspeed freq",
+				"```"
+			]
+		},
+		{
+			"name": "sammusic",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMMUSIC n,'note'"
+			],
+			"doc": [
+				"Play a sample as a note. n is the sample from 1-32. 'note' is the name of the note,\"\"C\"",
+				"",
+				"```stos",
+				"sammusic 2,\"C\"",
+				"```"
+			]
+		},
+		{
+			"name": "samloop on",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMLOOP ON"
+			],
+			"doc": [
+				"Makes played samples continuously loop from the beginning.",
+				"",
+				"```stos",
+				"samloop on",
+				"```"
+			]
+		},
+		{
+			"name": "samloop off",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMLOOP OFF"
+			],
+			"doc": [
+				"Stops played samples from continuously looping from the beginning.",
+				"",
+				"```stos",
+				"samloop off",
+				"```"
+			]
+		},
+		{
+			"name": "samdir forward",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMDIR FORWARD"
+			],
+			"doc": [
+				"Play samples from start to finish.",
+				"",
+				"```stos",
+				"samdir forward",
+				"```"
+			]
+		},
+		{
+			"name": "samdir backward",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMDIR BACKWARD"
+			],
+			"doc": [
+				"Play samples backwards.",
+				"",
+				"```stos",
+				"samdir backward",
+				"```"
+			]
+		},
+		{
+			"name": "samsweep on",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMSWEEP ON"
+			],
+			"doc": [
+				"Makes played samples repeatedly play the forwards and then backwards",
+				"",
+				"```stos",
+				"samsweep on",
+				"```"
+			]
+		},
+		{
+			"name": "samsweep off",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMSWEEP OFF"
+			],
+			"doc": [
+				"Stops played samples from repeatedly playing forwards and backwards",
+				"",
+				"```stos",
+				"samsweep off",
+				"```"
+			]
+		},
+		{
+			"name": "samraw",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMRAW start,end"
+			],
+			"doc": [
+				"Plays a raw sample stored in memory from address start to end",
+				"",
+				"```stos",
+				"samraw start(6),start(6)+length(6):rem Play sample",
+				"```"
+			]
+		},
+		{
+			"name": "sambank",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMBANK n"
+			],
+			"doc": [
+				"Select current bank for SAMPLAY and SAMMUSIC commands. n is the bank from 1-15",
+				"",
+				"```stos",
+				"sambank 5",
+				"```"
+			]
+		},
+		{
+			"name": "samcopy",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMCOPY start,end,dest"
+			],
+			"doc": [
+				"Copy a sample from one address to another. start and end is the sample source address range, dest is the destination address.",
+				"",
+				"```stos",
+				"samcopy start(10),start(10)+10000,start(10)+10001",
+				"```"
+			]
+		},
+		{
+			"name": "samplace",
+			"kind": "function",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"=SAMPLACE"
+			],
+			"doc": [
+				"Return the current position in the sample relative to the start of the sample",
+				"",
+				"```stos",
+				"if samplace>700 then samplay 1",
+				"```"
+			]
+		},
+		{
+			"name": "samrecord",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMRECORD start,end"
+			],
+			"doc": [
+				"Records a sample from the sound cartridge from address start to end.",
+				"",
+				"```stos",
+				"samrecord start(6),start(6)+1024*50",
+				"```"
+			]
+		},
+		{
+			"name": "samthru",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"SAMTHRU"
+			],
+			"doc": [
+				"Play the input from the sampler cartridge through the tv or monitor's speaker.",
+				"",
+				"```stos",
+				"samthru",
+				"```"
+			]
+		},
+		{
+			"name": "sample",
+			"kind": "function",
+			"category": "Sound",
+			"source": "Maestro",
+			"syntax": [
+				"=SAMPLE"
+			],
+			"doc": [
+				"Read the sample value directly from the cartridge port.",
+				"",
+				"```stos",
+				"S=sample/2:draw l,100 to 100-S:inc l",
+				"```"
+			]
+		},
+		{
+			"name": "td screen height",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD SCREEN HEIGHT n"
+			],
+			"doc": [
+				"Set the screen height for 3D drawing. n=Number of raster lines.",
+				"",
+				"```stos",
+				"td screen height 200",
+				"```"
+			]
+		},
+		{
+			"name": "td redraw",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD REDRAW scr"
+			],
+			"doc": [
+				"Draw all current visible 3D objects. scr=screen address.",
+				"",
+				"```stos",
+				"td redraw logic",
+				"```"
+			]
+		},
+		{
+			"name": "td cls",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "STOS3D",
+			"syntax": [
+				"TD CLS scr"
+			],
+			"doc": [
+				"Quickly clear the 3D display area. scr=screen address.",
+				"",
+				"```stos",
+				"td cls logic",
+				"```"
+			]
+		},
+		{
+			"name": "td dir",
+			"kind": "keyword",
+			"category": "Directories",
+			"source": "STOS3D",
+			"syntax": [
+				"TD DIR dir$"
+			],
+			"doc": [
+				"Set the 3D object directory. dir$=Directory name.",
+				"",
+				"```stos",
+				"td dir dir$",
+				"```"
+			]
+		},
+		{
+			"name": "td load",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "STOS3D",
+			"syntax": [
+				"TD LOAD file$"
+			],
+			"doc": [
+				"Load a 3D object from the currently set object directory.",
+				"",
+				"```stos",
+				"td load \"disc\"",
+				"```"
+			]
+		},
+		{
+			"name": "td clear all",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD CLEAR ALL"
+			],
+			"doc": [
+				"Remove any loaded 3D objects.",
+				"",
+				"```stos",
+				"td clear all",
+				"```"
+			]
+		},
+		{
+			"name": "td object",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD OBJECT n,name,x,y,z,a,b,c"
+			],
+			"doc": [
+				"Create an instance of a 3D object. n=Instance number between 1-20. name=Object name. x,y,z=Object starting position. a,b,c=Object starting angle.",
+				"",
+				"```stos",
+				"td object 2,\"disc\",-10000,1000,10000,-16380,-16380,0",
+				"```"
+			]
+		},
+		{
+			"name": "td kill",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD KILL n"
+			],
+			"doc": [
+				"Remove an object instance. n=Instance number.",
+				"",
+				"```stos",
+				"td kill 2",
+				"```"
+			]
+		},
+		{
+			"name": "td move rel",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD MOVE REL n,dx,dy,dz"
+			],
+			"doc": [
+				"Move object instance n by the given distances relative to it's current position.",
+				"",
+				"```stos",
+				"td move rel 5,0,-HEAD,0",
+				"```"
+			]
+		},
+		{
+			"name": "td move",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD MOVE n,x,y,z",
+				"TD MOVE [X|Y|Z] n,str"
+			],
+			"doc": [
+				"Move object instance n to the absolute position x,y,z, or with 'X', 'Y', or 'Z' after 'MOVE' applies a movement string str to object instance n on the given axis.",
+				"",
+				"```stos",
+				"td move 4,100,100,3000",
+				"```"
+			]
+		},
+		{
+			"name": "td forward",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD FORWARD n,d"
+			],
+			"doc": [
+				"Move object instance n forward by distance d.",
+				"",
+				"```stos",
+				"td forward 2,400",
+				"```"
+			]
+		},
+		{
+			"name": "td position",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD POSITION [X|Y|Z](n)"
+			],
+			"doc": [
+				"Return the position of object instance n on the given axis.",
+				"",
+				"```stos",
+				"PX=td position x(0)",
+				"```"
+			]
+		},
+		{
+			"name": "td angle rel",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD ANGLE REL n, da,db,dc"
+			],
+			"doc": [
+				"Set the angle of object instance n relative to it's current angle. da,db,dc=The change in rotation on the x,y and z axis.",
+				"",
+				"```stos",
+				"td angle rel 5,0,2000,0",
+				"```"
+			]
+		},
+		{
+			"name": "td angle",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD ANGLE n,a,b,c",
+				"TD ANGLE [A|B|C] n,str"
+			],
+			"doc": [
+				"Set the angle of object instance n to angles a,b,c, or with 'A', 'B', or 'C' after 'ANGLE' applies a rotation string str. a,b,c=The rotation on the x,y and z axis.",
+				"",
+				"```stos",
+				"td angle 0,0,32100,0",
+				"```"
+			]
+		},
+		{
+			"name": "td face",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD FACE n1, n2"
+			],
+			"doc": [
+				"Make object instance n1 point to object n2.",
+				"",
+				"```stos",
+				"td face 0,1",
+				"```"
+			]
+		},
+		{
+			"name": "td attitude",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD ATTITUDE [A|B|C](n)"
+			],
+			"doc": [
+				"Return the angle of object instance n on the given axis.",
+				"",
+				"```stos",
+				"A=td attitude a(1)",
+				"```"
+			]
+		},
+		{
+			"name": "td range",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD RANGE(n1,n2)"
+			],
+			"doc": [
+				"Return the distance between object instance n1 and n2.",
+				"",
+				"```stos",
+				"if td range(14,0)>15000 then",
+				"```"
+			]
+		},
+		{
+			"name": "td bearing",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD BEARING [A|B|R](n1,n2)",
+				"=TD BEARING [A|B|R](n,x,y,z)"
+			],
+			"doc": [
+				"Return the bearing/range of point x,y,z from object instance n.",
+				"",
+				"```stos",
+				"B1=td bearing A(2,3)",
+				"```"
+			]
+		},
+		{
+			"name": "td screen",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD SCREEN [X|Y](x,y,z)"
+			],
+			"doc": [
+				"Convert 3D world coordinates x,y,z to screen coordinates on the given axis.",
+				"",
+				"```stos",
+				"SCX=td screen X(10,10,1000)",
+				"```"
+			]
+		},
+		{
+			"name": "td world",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD WORLD [X|Y|Z](n,x,y,z)"
+			],
+			"doc": [
+				"Convert local coordinates x,y,z relative to object instance n into 3D world coordinates on the given axis.",
+				"",
+				"```stos",
+				"ZW=td world Z(5,x5,y5,z5)",
+				"```"
+			]
+		},
+		{
+			"name": "td view",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD VIEW [X|Y|Z](n,x,y,z)"
+			],
+			"doc": [
+				"Convert 3D world coordinates x,y,z into local coordinates relative to object instance n on the given axis.",
+				"",
+				"```stos",
+				"ZV=td view Z (3,x3,y3,z3)",
+				"```"
+			]
+		},
+		{
+			"name": "td visible",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD VISIBLE(n)"
+			],
+			"doc": [
+				"Returns 1 if object instance n is visible, 0 if not.",
+				"",
+				"```stos",
+				"if td visible(2)=0 then",
+				"```"
+			]
+		},
+		{
+			"name": "td set zone",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD SET ZONE n,zone,x,y,z,r"
+			],
+			"doc": [
+				"Defines an invisible spherical zone around object instance n. x,y,z=The centre point of the zone relative to object instance n. zone=The zone number starting from 0. r=Zone radius.",
+				"",
+				"```stos",
+				"td set zone 0,1,0,0,0,500",
+				"```"
+			]
+		},
+		{
+			"name": "td delete zone",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD DELETE ZONE n,z"
+			],
+			"doc": [
+				"Delete zone number z from object instance n. If z is negative then all zones are deleted.",
+				"",
+				"```stos",
+				"td delete zone 1,2",
+				"```"
+			]
+		},
+		{
+			"name": "td collide",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD COLLIDE(n1,n2)",
+				"=TD COLLIDE(n)"
+			],
+			"doc": [
+				"Check whether object instances n1 and n2 have collided and returns n2 if they have, or returns which object has collided with n or -1 if none have.",
+				"",
+				"```stos",
+				"C=td collide(0)",
+				"```"
+			]
+		},
+		{
+			"name": "td zone",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD ZONE [X|Y|Z|R](n,z)"
+			],
+			"doc": [
+				"Returns the position on the given axis of zone number z on object instance n in world coordinates, or the zone's radius.",
+				"",
+				"```stos",
+				"=TD zone x(1,2)",
+				"```"
+			]
+		},
+		{
+			"name": "td anim rel",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD ANIM REL n,p,x,y,z,finished_flag"
+			],
+			"doc": [
+				"Change the position of point p on object n by coordinates x,y,z. The change of position is relative to the way the object is facing. finished_flag allows you to chain multiple animation commands together. Set the flag to 1 after the final anim command.",
+				"",
+				"```stos",
+				"td anim rel 5,4,0,HEAD,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "td anim point",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD ANIM POINT [X|Y|Z](n,pn)"
+			],
+			"doc": [
+				"Return the position of point number pn on object instance n on the given axis relative to the object's origin position..",
+				"",
+				"```stos",
+				"=TD anim point x(1,2)",
+				"```"
+			]
+		},
+		{
+			"name": "td anim",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD ANIM  n,p,x,y,z,finished_flag"
+			],
+			"doc": [
+				"Set the position of point p on object n to coordinates x,y,z. finished_flag allows you to chain multiple animation commands together. Set the flag to 1 after the final anim command.",
+				"",
+				"```stos",
+				"td anim 1,2,6,7,8,1",
+				"```"
+			]
+		},
+		{
+			"name": "td surface points",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD SURFACE name1,b1,f1,n2,b2,f2,rt"
+			],
+			"doc": [
+				"Copy a surface from one object to another. name1=Object name with the surface to copy. b1=Block number within name1. f1=Face number within b1. n2=Instance of destination object. b2=Block number within n2. f2=Face number within b2. rt=Rotation angle from 0-3.",
+				"",
+				"```stos",
+				"td surface \"animcube\",0,BODY,1,0,0,2",
+				"```"
+			]
+		},
+		{
+			"name": "td surface",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD SURFACE POINTS p0,p1,p2,p3"
+			],
+			"doc": [
+				"Specify points to use as anchor points for future surface animation on flat blocks.",
+				"",
+				"```stos",
+				"td surface points 1,2,3,4",
+				"```"
+			]
+		},
+		{
+			"name": "td background",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD BACKGROUND bank,offset,scr,x,y,w,h"
+			],
+			"doc": [
+				"Display a background screen behind 3D objects. bank=Screen bank containing the background screen data. offset=Offset in bytes to the background bank. scr=Destination screen address. x,y=Background position. w,h=Background width and height.",
+				"",
+				"```stos",
+				"td background 5,0,logic,0,0,320,104",
+				"```"
+			]
+		},
+		{
+			"name": "td init",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD INIT bytes"
+			],
+			"doc": [
+				"Set aside a given number of bytes for the STOS 3D memory bank.",
+				"",
+				"```stos",
+				"td init 100000",
+				"```"
+			]
+		},
+		{
+			"name": "td advanced",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"=TD ADVANCED(n)"
+			],
+			"doc": [
+				"Provides access to the object structure of object instance n.",
+				"",
+				"```stos",
+				"A=td advanced(2)",
+				"```"
+			]
+		},
+		{
+			"name": "td priority",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD PRIORITY n,p"
+			],
+			"doc": [
+				"Define the order in which 3D objects are drawn. n=Object instance number. p=Object priority. Higher priority objects are drawn in front of others.",
+				"",
+				"```stos",
+				"td priority 1,0",
+				"```"
+			]
+		},
+		{
+			"name": "td set colour",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STOS3D",
+			"syntax": [
+				"TD SET COLOUR n,b,c"
+			],
+			"doc": [
+				"Set the colour of block b in object instance n to colour combination c.",
+				"",
+				"```stos",
+				"td set colour 1,2,3",
+				"```"
+			]
+		},
+		{
+			"name": "extra",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "Extra",
+			"syntax": [
+				"EXTRA"
+			],
+			"doc": [
+				"Print the Extra extension commands on screen.",
+				"",
+				"```stos",
+				"extra",
+				"```"
+			]
+		},
+		{
+			"name": "fmt text",
+			"kind": "function",
+			"category": "Text",
+			"source": "Extra",
+			"syntax": [
+				"=FMT TEXT(start,end,dest,highchar,width)"
+			],
+			"doc": [
+				"Format a body of text in bank address range start-end to a second bank address dest. high char is the ASCII character range. width is the line width for word wrapping.",
+				"",
+				"```stos",
+				"L=fmt text(start(5),start(5)+SIZE,start(6),126,80)",
+				"```"
+			]
+		},
+		{
+			"name": "gemdos version$",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Extra",
+			"syntax": [
+				"=GEMDOS VERSION$"
+			],
+			"doc": [
+				"Returns a five character string 'xx.xx' showing the GEMDOS version.",
+				"",
+				"```stos",
+				"print gemdos version$",
+				"```"
+			]
+		},
+		{
+			"name": "os version$",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Extra",
+			"syntax": [
+				"=OS VERSION$"
+			],
+			"doc": [
+				"Returns your TOS version as a five character string.",
+				"",
+				"```stos",
+				"print os version$",
+				"```"
+			]
+		},
+		{
+			"name": "power",
+			"kind": "function",
+			"category": "Maths",
+			"source": "Extra",
+			"syntax": [
+				"=POWER(a,b)"
+			],
+			"doc": [
+				"Calculates a^b but more accurately than the built-in STOS function.",
+				"",
+				"```stos",
+				"XP=power(2,LOOP)",
+				"```"
+			]
+		},
+		{
+			"name": "cartridge input",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Extra",
+			"syntax": [
+				"=CARTRIDGE INPUT"
+			],
+			"doc": [
+				"Get the of data coming into the machine via the cartridge port.",
+				"",
+				"```stos",
+				"CP=cartridge input-127",
+				"```"
+			]
+		},
+		{
+			"name": "cookie _cpu",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Extra",
+			"syntax": [
+				"=COOKIE _CPU"
+			],
+			"doc": [
+				"Return the CPU type from the cookie jar. Normally 68000 for an ST/STe",
+				"",
+				"```stos",
+				"print cookie _cpu",
+				"```"
+			]
+		},
+		{
+			"name": "cookie _mch",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Extra",
+			"syntax": [
+				"=COOKIE _MCH"
+			],
+			"doc": [
+				"Returns the major and minor number for the machine type from the cookie jar. 0,0=520/1040 or Mega ST, 1,0=STe,1,16=Mega STe,2,0=TT.",
+				"",
+				"```stos",
+				"print cookie _mch",
+				"```"
+			]
+		},
+		{
+			"name": "left shift key",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "Extra",
+			"syntax": [
+				"=LEFT SHIFT KEY"
+			],
+			"doc": [
+				"Returns true if the left shift key is pressed, false if not.",
+				"",
+				"```stos",
+				"if left shift key then ?\"Left Shift Key!\"",
+				"```"
+			]
+		},
+		{
+			"name": "right shift key",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "Extra",
+			"syntax": [
+				"=RIGHT SHIFT KEY"
+			],
+			"doc": [
+				"Returns true if the right shift key is pressed, false if not.",
+				"",
+				"```stos",
+				"if right shift key then ?\"Right Shift Key!\"",
+				"```"
+			]
+		},
+		{
+			"name": "cntrl key",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "Extra",
+			"syntax": [
+				"=CNTRL KEY"
+			],
+			"doc": [
+				"Returns true if the control key is pressed, false if not.",
+				"",
+				"```stos",
+				"if cntrl key then ?\"Control Key!\"",
+				"```"
+			]
+		},
+		{
+			"name": "alt key",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "Extra",
+			"syntax": [
+				"=ALT KEY"
+			],
+			"doc": [
+				"Returns true if the alt key is pressed, false if not.",
+				"",
+				"```stos",
+				"if alt key then ?\"Alternate Key!\"",
+				"```"
+			]
+		},
+		{
+			"name": "caps lock",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "Extra",
+			"syntax": [
+				"=CAPS LOCK",
+				"CAPS LOCK [ON|OFF]"
+			],
+			"doc": [
+				"On its own returns true if caps lock is enabled, false if not. ON/OFF turns caps lock on or off.",
+				"",
+				"```stos",
+				"if caps lock then print \"Caps Lock on!\"",
+				"```"
+			]
+		},
+		{
+			"name": "set printer data",
+			"kind": "keyword",
+			"category": "Printer",
+			"source": "Extra",
+			"syntax": [
+				"SET PRINTER DATA a"
+			],
+			"doc": [
+				"Set printer configuration. a is a 6 digit binary number where each bit controls the various settings.",
+				"",
+				"```stos",
+				"set printer data %101100",
+				"```"
+			]
+		},
+		{
+			"name": "setup of printer",
+			"kind": "function",
+			"category": "Printer",
+			"source": "Extra",
+			"syntax": [
+				"=SETUP OF PRINTER"
+			],
+			"doc": [
+				"Returns printer configuration data as a binary number. The right 6 bits show the status of the various settings.",
+				"",
+				"```stos",
+				"print setup of printer",
+				"```"
+			]
+		},
+		{
+			"name": "prntr",
+			"kind": "function",
+			"category": "Printer",
+			"source": "Extra",
+			"syntax": [
+				"=PRNTR"
+			],
+			"doc": [
+				"Returns true if the printer is online, false if not.",
+				"",
+				"```stos",
+				"if prntr then lprint \"Message\"",
+				"```"
+			]
+		},
+		{
+			"name": "ndrv",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Extra / Misty",
+			"syntax": [
+				"=NDRV"
+			],
+			"doc": [
+				"Returns the number of attached disk drives, from 0-2.",
+				"",
+				"```stos",
+				"print \"You have \";ndrv;\" drives attached!\"",
+				"```"
+			]
+		},
+		{
+			"name": "media status",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=MEDIA STATUS"
+			],
+			"doc": [
+				"Returns the disc status for the current drive from 0-2. 0=Disc was not changed. 1=Disc might have changed. 2=Disc was changed or has new boot sector.",
+				"",
+				"```stos",
+				"MEDIACH=media status(0)",
+				"```"
+			]
+		},
+		{
+			"name": "write protected",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=WRITE PROTECTED(d)"
+			],
+			"doc": [
+				"Returns true if disc in drive d is write protected, false if not. d is from 0-1 representing the first and second drive.",
+				"",
+				"```stos",
+				"if write protected(0)",
+				"```"
+			]
+		},
+		{
+			"name": "disc sides",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=DISC SIDES(d)"
+			],
+			"doc": [
+				"Returns the number of sides on the disc in drive d. d is from 0-1 representing the first and second drive.",
+				"",
+				"```stos",
+				"print \"Drive A has\";disc sides(0);\" sides.\"",
+				"```"
+			]
+		},
+		{
+			"name": "disc tracks",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=DISC TRACKS(d)"
+			],
+			"doc": [
+				"Returns the number of tracks on the disc in drive d. d is from 0-1 representing the first and second drive.",
+				"",
+				"```stos",
+				"print \"Drive A has\";disc tracks(0);\" tracks per side.\"",
+				"```"
+			]
+		},
+		{
+			"name": "disc spt",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=DISC SPT(d)"
+			],
+			"doc": [
+				"Returns the number of sectors per track on the disc in drive d. d is from 0-1 representing the first and second drive.",
+				"",
+				"```stos",
+				"print \"Drive A has\";disc spt(0);\" sectors per track.\"",
+				"```"
+			]
+		},
+		{
+			"name": "disc verify",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=DISC VERIFY",
+				"DISC VERIFY [ON|OFF]"
+			],
+			"doc": [
+				"Toggles or returns the value of a system flag that sets whether the computer verifies everything that is written to a disc.",
+				"",
+				"```stos",
+				"disc verify off",
+				"```"
+			]
+		},
+		{
+			"name": "disc size",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=DISC SIZE"
+			],
+			"doc": [
+				"Returns the original size of the disc in drive d. d is from 0-1 representing the first and second drive.",
+				"",
+				"```stos",
+				"print disc size(0)",
+				"```"
+			]
+		},
+		{
+			"name": "disc free",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=DISC FREE"
+			],
+			"doc": [
+				"Returns the free space on the disc in drive d. d is from 0-1 representing the first and second drive.",
+				"",
+				"```stos",
+				"print disc free(0)",
+				"```"
+			]
+		},
+		{
+			"name": "disc used",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"=DISC USED"
+			],
+			"doc": [
+				"Returns the number of bytes used on the disc in drive d. d is from 0-1 representing the first and second drive.",
+				"",
+				"```stos",
+				"print disc used(0)",
+				"```"
+			]
+		},
+		{
+			"name": "set fattrib",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"SET FATTRIB f$, data"
+			],
+			"doc": [
+				"Set file attributes for filename f$. data is a binary number with each bit representing an attribute.",
+				"",
+				"```stos",
+				"set fattrib \"file.txt\",ORIG",
+				"```"
+			]
+		},
+		{
+			"name": "fattrib",
+			"kind": "function",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"=FATTRIB(f$)"
+			],
+			"doc": [
+				"Returns a binary number representing the file attributes for filename f$.",
+				"",
+				"```stos",
+				"print fattrib(\"filename.ext\")",
+				"```"
+			]
+		},
+		{
+			"name": "fmt disc",
+			"kind": "keyword",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"FMT DISC drive,sides,tracks,sectors,name$,buffer"
+			],
+			"doc": [
+				"Format a disc using the given parameters. buff must be an address of a buffer at least 17000 bytes long.",
+				"",
+				"```stos",
+				"fmt disc drive,sides,tracks,sectors,name$,buffer",
+				"```"
+			]
+		},
+		{
+			"name": "cpy disc",
+			"kind": "keyword",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"CPY DISC a,b,buff"
+			],
+			"doc": [
+				"Copy the disc in the source drive a the destination drive b. a and b are 0 or 1 representing the first and second disc drives.",
+				"",
+				"```stos",
+				"cpy disc 0,1,start(5)",
+				"```"
+			]
+		},
+		{
+			"name": "screen dump",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"SCREEN DUMP"
+			],
+			"doc": [
+				"Dumps the current screen onto the printer.",
+				"",
+				"```stos",
+				"screen dump",
+				"```"
+			]
+		},
+		{
+			"name": "set screen hz",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"SET SCREEN HZ"
+			],
+			"doc": [
+				"Toggles the current screen refresh rate between 50Hz and 60Hz. Can be compiled unlike the built-in STOS frequency command. Do not use on a standard TV.",
+				"",
+				"```stos",
+				"set screen hz",
+				"```"
+			]
+		},
+		{
+			"name": "screen hz",
+			"kind": "function",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"=SCREEN HZ"
+			],
+			"doc": [
+				"Returns the current screen refresh rate in Hz. Either 50 or 60.",
+				"",
+				"```stos",
+				"while screen hz=50",
+				"```"
+			]
+		},
+		{
+			"name": "vtab",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Extra",
+			"syntax": [
+				"VTAB(x)"
+			],
+			"doc": [
+				"Move the text cursor to column x on the screen.",
+				"",
+				"```stos",
+				"vtab(10)",
+				"```"
+			]
+		},
+		{
+			"name": "ltab",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Extra",
+			"syntax": [
+				"LTAB(x)"
+			],
+			"doc": [
+				"Tab to column x on a line printer.",
+				"",
+				"```stos",
+				"ltab(6)",
+				"```"
+			]
+		},
+		{
+			"name": "blur",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"BLUR scr,x,y,bx,by,fx,fy,type"
+			],
+			"doc": [
+				"Blur a portion of a screen at address scr. x,y is the top left screen coordinate. bx,by is the size of the area to blur. fx,fy is the new pixel size(blur factor). type is the blur type from 1-5.",
+				"",
+				"```stos",
+				"blur physic,0,0,320,200,2,2,1",
+				"```"
+			]
+		},
+		{
+			"name": "pal inverse",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Extra",
+			"syntax": [
+				"PAL INVERSE"
+			],
+			"doc": [
+				"Inverse all of the bits in each colour in the palette.",
+				"",
+				"```stos",
+				"pal inverse",
+				"```"
+			]
+		},
+		{
+			"name": "pal change",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Extra",
+			"syntax": [
+				"PAL CHANGE $RGB"
+			],
+			"doc": [
+				"Fill the whole palette with the given colour.",
+				"",
+				"```stos",
+				"pal change $000",
+				"```"
+			]
+		},
+		{
+			"name": "deshade",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Extra",
+			"syntax": [
+				"DESHADE a,b,c"
+			],
+			"doc": [
+				"Change colours at addr a except index b to colour c.",
+				"",
+				"```stos",
+				"deshade physic,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "hrev",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"HREV s$"
+			],
+			"doc": [
+				"Takes a screen which has been created in a string variable and flips the image horizontally.",
+				"",
+				"```stos",
+				"hrev S$",
+				"```"
+			]
+		},
+		{
+			"name": "vrev",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"VREV s$"
+			],
+			"doc": [
+				"Takes a screen which has been created in a string variable and flips the image vertically.",
+				"",
+				"```stos",
+				"vrev S$",
+				"```"
+			]
+		},
+		{
+			"name": "visible input",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Extra",
+			"syntax": [
+				"VISIBLE INPUT s$"
+			],
+			"doc": [
+				"Takes a previously set string variable and allow the user to edit it with the keyboard. The string must be initialized with a chr$(0) on the end.",
+				"",
+				"```stos",
+				"visible input S$",
+				"```"
+			]
+		},
+		{
+			"name": "opaque screen",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"OPAQUE SCREEN addr, x, y, s$"
+			],
+			"doc": [
+				"Display a screen s$ which has been created in a string variable at position x,y at addr and overwrite the screen area rather than merging with it.",
+				"",
+				"```stos",
+				"opaque screen physic,16,32,S$",
+				"```"
+			]
+		},
+		{
+			"name": "ppsc",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"PPSC src, dest, x1, y1, x2, y2, x3, y3, planes"
+			],
+			"doc": [
+				"Like the STOS screen copy command but without the 16 pixel boundary limit for the X coordinate. planes is from 1-4.",
+				"",
+				"```stos",
+				"ppsc start(5),physic,3,0,164,100,6,10,4",
+				"```"
+			]
+		},
+		{
+			"name": "desquash",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"DESQUASH src,dest"
+			],
+			"doc": [
+				"Unpack ICE 2.4/Atomik 3.5/SP3/PC?/TNY/Sinbad files. For PC? and TNY images you must prefix the destination address with the bytes,\"\"PC?\"\" or\"\"TN?\"\"",
+				"",
+				"```stos",
+				"desquash start(5),0",
+				"```"
+			]
+		},
+		{
+			"name": "pload",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"PLOAD f$,addr,len"
+			],
+			"doc": [
+				"Load the first len bytes of file f$ into address addr.",
+				"",
+				"```stos",
+				"pload FILE$,varptr(TEMP$),12",
+				"```"
+			]
+		},
+		{
+			"name": "mem config",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Extra",
+			"syntax": [
+				"=MEM CONFIG"
+			],
+			"doc": [
+				"Returns the memory of your computer in kilobytes.",
+				"",
+				"```stos",
+				"print \"Your memory configuration\" is \";mem config;\"K.\"",
+				"```"
+			]
+		},
+		{
+			"name": "disable mouse",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "Extra",
+			"syntax": [
+				"DISABLE MOUSE"
+			],
+			"doc": [
+				"Turn off mouse reporting to the system.",
+				"",
+				"```stos",
+				"disable mouse",
+				"```"
+			]
+		},
+		{
+			"name": "enable mouse",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "Extra",
+			"syntax": [
+				"ENABLE MOUSE"
+			],
+			"doc": [
+				"Re-enables the mouse after a disable mouse command.",
+				"",
+				"```stos",
+				"enable mouse",
+				"```"
+			]
+		},
+		{
+			"name": "screen squash",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Extra",
+			"syntax": [
+				"SCREEN SQUASH src, dest, x1, y1, x2, y2"
+			],
+			"doc": [
+				"Reduce an entire screen in address src to a defined area at address dest.",
+				"",
+				"```stos",
+				"screen squash logic,physic,140,80,180,120",
+				"```"
+			]
+		},
+		{
+			"name": "label disc",
+			"kind": "keyword",
+			"category": "Directories",
+			"source": "Extra",
+			"syntax": [
+				"LABEL DISC dv, name"
+			],
+			"doc": [
+				"Change the label of the disk in drive dv to name. For dv, 0=A, 1=B.",
+				"",
+				"```stos",
+				"label disc 0,\"DISCNAME\"",
+				"```"
+			]
+		},
+		{
+			"name": "rmv dup col",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Extra",
+			"syntax": [
+				"RMV DUP COL scr, pal"
+			],
+			"doc": [
+				"Remove duplicate colours at screen address scr and palette address pal. (pal is 0 if scr a STOS screen bank)",
+				"",
+				"```stos",
+				"rmv dup col physic,start(5)+32000",
+				"```"
+			]
+		},
+		{
+			"name": "swp col",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Extra",
+			"syntax": [
+				"SWP COL scr,pal,c1,c2"
+			],
+			"doc": [
+				"Swaps the palette position of two colours c1 and c2 at screen address scr and palette address pal. The actual screen pixel colours remain the same as they were.",
+				"",
+				"```stos",
+				"swp col start(5),0,0,8",
+				"```"
+			]
+		},
+		{
+			"name": "ren",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"REN file1, file2"
+			],
+			"doc": [
+				"Renames file1 to file2 and allows you to rename files with no extension unlike the rename command.",
+				"",
+				"```stos",
+				"ren \"info\",\"info.txt\"",
+				"```"
+			]
+		},
+		{
+			"name": "del",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"DEL file"
+			],
+			"doc": [
+				"Deletes a file. Gets around a bug in the kill command where it can't access files with no extension directly.",
+				"",
+				"```stos",
+				"del \"old\"",
+				"```"
+			]
+		},
+		{
+			"name": "compact",
+			"kind": "function",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"=COMPACT(src,dest,len,typ)"
+			],
+			"doc": [
+				"Compress len bytes of data from address src to dest. typ is always 1. (typ would have been used for further compression types)",
+				"",
+				"```stos",
+				"NSIZE=compact(physic,start(5),32000,1)",
+				"```"
+			]
+		},
+		{
+			"name": "set rs232",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Extra",
+			"syntax": [
+				"SET RS232 spd,flow"
+			],
+			"doc": [
+				"Setup the rs232 port parameters. spd is the baud rate which must be one of a set of values ranging from 50-19200. flow is the flow control flag from 0-3.",
+				"",
+				"```stos",
+				"set rs232 19200,0",
+				"```"
+			]
+		},
+		{
+			"name": "ctrl",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "Control",
+			"syntax": [
+				"CTRL"
+			],
+			"doc": [
+				"Shows the command list for the Control extension.",
+				"",
+				"```stos",
+				"ctrl",
+				"```"
+			]
+		},
+		{
+			"name": "switch",
+			"kind": "keyword",
+			"category": "Control",
+			"source": "Control",
+			"syntax": [
+				"SWITCH on(i)|off"
+			],
+			"doc": [
+				"Starts or ends a switch statement. With switch on, i is the value to keep track of. Up to 3 switch statements can be nested.",
+				"",
+				"```stos",
+				"switch on(4)",
+				"```"
+			]
+		},
+		{
+			"name": "case",
+			"kind": "keyword",
+			"category": "Control",
+			"source": "Control",
+			"syntax": [
+				"CASE(i)"
+			],
+			"doc": [
+				"Returns true if the value of i is the same as that of the preceding switch on statement, otherwise it returns false.",
+				"",
+				"```stos",
+				"case(3)",
+				"```"
+			]
+		},
+		{
+			"name": "otherwise",
+			"kind": "keyword",
+			"category": "Control",
+			"source": "Control",
+			"syntax": [
+				"OTHERWISE"
+			],
+			"doc": [
+				"Returns true if none of the preceding case statements were true otherwise it returns false.",
+				"",
+				"```stos",
+				"otherwise",
+				"```"
+			]
+		},
+		{
+			"name": "write",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Control",
+			"syntax": [
+				"WRITE str, addr"
+			],
+			"doc": [
+				"Write a copy of string str to address addr. Bypasses a STOS string bug and can use uneven string lengths. You can use the start keyword to write at the address of a bank.",
+				"",
+				"```stos",
+				"write str, addr",
+				"```"
+			]
+		},
+		{
+			"name": "cmove",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Control",
+			"syntax": [
+				"CMOVE x,y"
+			],
+			"doc": [
+				"Moves the cursor relative to its position. x is the horizontal distance and y is the vertical distance.",
+				"",
+				"```stos",
+				"cmove 3,-2",
+				"```"
+			]
+		},
+		{
+			"name": "cremember",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Control",
+			"syntax": [
+				"CREMEMBER"
+			],
+			"doc": [
+				"Stores the current cursor position.",
+				"",
+				"```stos",
+				"cremember",
+				"```"
+			]
+		},
+		{
+			"name": "crecall",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Control",
+			"syntax": [
+				"CRECALL"
+			],
+			"doc": [
+				"Moves the cursor back to its position that was stored with cremember.",
+				"",
+				"```stos",
+				"crecall",
+				"```"
+			]
+		},
+		{
+			"name": "add",
+			"kind": "function",
+			"category": "Maths",
+			"source": "Control",
+			"syntax": [
+				"=ADD(a,b,l,r)"
+			],
+			"doc": [
+				"Adds a to b but keeps the result within a lower and upper range set by l and r.",
+				"",
+				"```stos",
+				"A=add(A,B,10,100)",
+				"```"
+			]
+		},
+		{
+			"name": "exist$",
+			"kind": "function",
+			"category": "Files",
+			"source": "Control",
+			"syntax": [
+				"=EXIST$ f$+CHR$(0)"
+			],
+			"doc": [
+				"Returns true if filename f$ exists at the current path and false if it does not.",
+				"",
+				"```stos",
+				"A=exist$ \"DATA.MBK\"+chr$(0)",
+				"```"
+			]
+		},
+		{
+			"name": "parallel",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"=PARALLEL(n)"
+			],
+			"doc": [
+				"Returns a 5-bit number representing the status of parallel joystick in port n. n is 0-1. bits 0-3 are for up, down, left and right. bit 4 is for fire.",
+				"",
+				"```stos",
+				"J=parallel(0)",
+				"```"
+			]
+		},
+		{
+			"name": "para left",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"=PARA LEFT(n)"
+			],
+			"doc": [
+				"Returns 1 if the joystick in parallel port n is being moved left. n is 0-1.",
+				"",
+				"```stos",
+				"J=para left(0)",
+				"```"
+			]
+		},
+		{
+			"name": "para right",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"=PARA RIGHT(n)"
+			],
+			"doc": [
+				"Returns 1 if the joystick in parallel port n is being moved right. n is 0-1.",
+				"",
+				"```stos",
+				"J=para right(0)",
+				"```"
+			]
+		},
+		{
+			"name": "para up",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"=PARA UP(n)"
+			],
+			"doc": [
+				"Returns 1 if the joystick in parallel port n is being moved up. n is 0-1.",
+				"",
+				"```stos",
+				"J=para up(0)",
+				"```"
+			]
+		},
+		{
+			"name": "para down",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"=PARA DOWN(n)"
+			],
+			"doc": [
+				"Returns 1 if the joystick in parallel port n is being moved down. n is 0-1.",
+				"",
+				"```stos",
+				"J=para down(0)",
+				"```"
+			]
+		},
+		{
+			"name": "para fire",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"=PARA FIRE(n)"
+			],
+			"doc": [
+				"Returns 1 if the joystick in parallel port n has the fire button pressed. n is 0-1.",
+				"",
+				"```stos",
+				"J=para fire(0)",
+				"```"
+			]
+		},
+		{
+			"name": "para",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"PARA on|off"
+			],
+			"doc": [
+				"Initialise/Deactivate the parallel port adaptor.",
+				"",
+				"```stos",
+				"para on",
+				"```"
+			]
+		},
+		{
+			"name": "init megazone",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Control",
+			"syntax": [
+				"INIT MEGAZONE adr,num"
+			],
+			"doc": [
+				"Set up extended zones. adr is the start address and can be a bank or a string. num is the number of zones.",
+				"",
+				"```stos",
+				"init megazone start(5),4",
+				"```"
+			]
+		},
+		{
+			"name": "set megazone",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Control",
+			"syntax": [
+				"SET MEGAZONE adr,num,x1,y1,x2,y2"
+			],
+			"doc": [
+				"Creates a rectangular zone with the given coordinates. addr is the start address of the extended zones setup with\"\"init megazone\"\". num is the zone number.",
+				"",
+				"```stos",
+				"set megazone start(5),1,0,0,120,120",
+				"```"
+			]
+		},
+		{
+			"name": "range megazone",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Control",
+			"syntax": [
+				"RANGE MEGAZONE addr, startzone, endzone"
+			],
+			"doc": [
+				"Limits subsequent\"\"test megazone\"\" commands to a subset of the total number of zones. addr is the start address of the extended zones setup with\"\"init megazone\"\"",
+				"",
+				"```stos",
+				"range megazone start(5),2,3",
+				"```"
+			]
+		},
+		{
+			"name": "test megazone",
+			"kind": "function",
+			"category": "Sprites",
+			"source": "Control",
+			"syntax": [
+				"=TEST MEGAZONE (addr,x,y)"
+			],
+			"doc": [
+				"Gives you the first zone which contains coordinates X and Y. addr is the start address of the extended zones setup with\"\"init megazone\"\"",
+				"",
+				"```stos",
+				"Z=test megazone (start(5),10,20)",
+				"```"
+			]
+		},
+		{
+			"name": "del megazone",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Control",
+			"syntax": [
+				"DEL MEGAZONE addr"
+			],
+			"doc": [
+				"Delete all zones or a subset if you have used the\"\"range megazone\"\" command. addr is the start address of the extended zones setup with\"\"init megazone\"\"",
+				"",
+				"```stos",
+				"del megazone start(5)",
+				"```"
+			]
+		},
+		{
+			"name": "screensize",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Control",
+			"syntax": [
+				"SCREENSIZE width,height"
+			],
+			"doc": [
+				"Informs the sprite engine what size screens you have set up for the STE's hardware scrolling",
+				"",
+				"```stos",
+				"screensize 120,120",
+				"```"
+			]
+		},
+		{
+			"name": "spread",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"SPREAD scr,startcolour, endcolour"
+			],
+			"doc": [
+				"Produce graduated shades between the colour indices. scr is the screen address.",
+				"",
+				"```stos",
+				"spread logic,1,7",
+				"```"
+			]
+		},
+		{
+			"name": "brdr remove",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Control",
+			"syntax": [
+				"BRDR REMOVE type"
+			],
+			"doc": [
+				"Remove the screen borders. type is 0-3 where 0=Normal borders. 1=Remove bottom only. 2=Remove top only. 3=Remove both borders. When using this command, you must read the keyboard with Misty's\"\"hardkey\"\" command or\"\"peek $FFFC02\"\"",
+				"",
+				"```stos",
+				"brdr remove 3",
+				"```"
+			]
+		},
+		{
+			"name": "hscroll",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Control",
+			"syntax": [
+				"HSCROLL scr,ystart,yend,bitplanes,pixels"
+			],
+			"doc": [
+				"Scroll the screen horizontally. scr is the screen address. ystart and yend are the upper and lower scorlling line. bitplanes is a bit pattern from %0000-$1111 for the 4 bitplanes. pixels is the number of pixels to scroll, negative value scrolls left.",
+				"",
+				"```stos",
+				"hscroll logic,1,100,%1111,8",
+				"```"
+			]
+		},
+		{
+			"name": "crack pac",
+			"kind": "function",
+			"category": "Files",
+			"source": "Control",
+			"syntax": [
+				"=CRACK PAC scr,bank"
+			],
+			"doc": [
+				"Pack low res screen at address scr in the Crack Art image format into bank. Returns compressed length.",
+				"",
+				"```stos",
+				"L=crack pac physic,start(5)",
+				"```"
+			]
+		},
+		{
+			"name": "crack unpac",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Control",
+			"syntax": [
+				"CRACK UNPAC bank,scr,mode"
+			],
+			"doc": [
+				"Unpack a Crack Art image in bank to screen address scr. If mode=0 the current screen palette is unchanged, otherwise it is.",
+				"",
+				"```stos",
+				"crack unpac start(5),logic,1",
+				"```"
+			]
+		},
+		{
+			"name": "quick screen$",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Control",
+			"syntax": [
+				"QUICK SCREEN$ scr,x,y,str,mode"
+			],
+			"doc": [
+				"Puts a string stored in screen$ format onto the screen faster than the STOS equivalent. mode is a 2 bit number where bit 0: off=Replace mode, on=Transparent mode. bit1: off=Don't flip vertically, on=Flip vertically.",
+				"",
+				"```stos",
+				"quick screen$ physic,0,0,0",
+				"```"
+			]
+		},
+		{
+			"name": "image put",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"IMAGE PUT scr,x,y,imgbank,num,mode"
+			],
+			"doc": [
+				"Put an image from bank imgbank onto screen address scr at coords x,y. num is the image number. mode is a 2 bit number where bit 0: off=Replace mode, on=Transparent mode. bit1: off=Don't flip vertically, on=Flip vertically.",
+				"",
+				"```stos",
+				"image put physic,32,32,2,4,0",
+				"```"
+			]
+		},
+		{
+			"name": "set clip",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Control",
+			"syntax": [
+				"SET CLIP x1,y1,x2,y2"
+			],
+			"doc": [
+				"Set clipping rectangle for the\"\"quick screen$\"",
+				"",
+				"```stos",
+				"set clip 0,0,320,200",
+				"```"
+			]
+		},
+		{
+			"name": "image width",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"=IMAGE WIDTH bank"
+			],
+			"doc": [
+				"Gets the width of all images in the image bank.",
+				"",
+				"```stos",
+				"W=image width start(5)",
+				"```"
+			]
+		},
+		{
+			"name": "image height",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"=IMAGE HEIGHT bank"
+			],
+			"doc": [
+				"Gets the height of all images in the image bank.",
+				"",
+				"```stos",
+				"W=image height start(5)",
+				"```"
+			]
+		},
+		{
+			"name": "font",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Control",
+			"syntax": [
+				"FONT scr,x,y,imgbank,s$"
+			],
+			"doc": [
+				"Write a 16 colour font to the screen at address scr at coords x,y. s$ is the text string. imgbank is a bank of font images made by the maker.bas program.",
+				"",
+				"```stos",
+				"font logic,0,0,start(10),\"HELLO\"",
+				"```"
+			]
+		},
+		{
+			"name": "image palette",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"IMAGE PALETTE bank"
+			],
+			"doc": [
+				"Gets the palette from an image bank.",
+				"",
+				"```stos",
+				"image palette start(5)",
+				"```"
+			]
+		},
+		{
+			"name": "many image",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"MANY IMAGE scr,imgbank,xaddr,yaddr,firstimg,num"
+			],
+			"doc": [
+				"Plots num number of images starting from firstimg(Address of first image location.) in transparent mode from bank imgbank to screen address scr. xaddr and yaddr are literal screen addresses(See example in extension doc).",
+				"",
+				"```stos",
+				"many image logic,st,varptr(x(1)),varptr(y(1)),varptr(i(1)),10",
+				"```"
+			]
+		},
+		{
+			"name": "turbocopy",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"TURBOCOPY src_addr,dest_addr"
+			],
+			"doc": [
+				"Copies a normal 32k screen to another faster than any other currently available extension command , over 51 screens a second!",
+				"",
+				"```stos",
+				"turbocopy logic,physic",
+				"```"
+			]
+		},
+		{
+			"name": "bigcls",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"BIGCLS src_addr,x1,y1,x2,y2"
+			],
+			"doc": [
+				"Clears an area of the screen , and even works on large STE scrollable screens. You cannot however clear an area width than 320 pixels in one go. All x coordinates are clipped to the nearest multiple of 16.",
+				"",
+				"```stos",
+				"bigcls logic,0,0,320,200",
+				"```"
+			]
+		},
+		{
+			"name": "bigcopy",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"BIGCOPY src_addr,x1,y1,x2,y2,dest_addr,dx,dy"
+			],
+			"doc": [
+				"Copies an area from one large screen to another. You cannot however copy an area wider than 320 pixels in one go.All x coordinates are clipped to the nearest multiple of 16.",
+				"",
+				"```stos",
+				"bigcopy logic,0,0,64,64,physic,128,128",
+				"```"
+			]
+		},
+		{
+			"name": "inside",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"=INSIDE(x,y,x1,y1,x2,y2)"
+			],
+			"doc": [
+				"Returns true if X,Y is inside the rectangle X1,Y1 to X2,Y2 , if not it returns 1 if X,Y is off the left margin of the rectangle , 2 if X,Y is off the top of the rectangle , 3 if X,Y if off the right margin and 4 if X,Y is off the bottom of the rectangle. Useful for checking when objects have moved off the screen.",
+				"",
+				"```stos",
+				"I=inside(SPRX,SPRY,100,100,120,120)",
+				"```"
+			]
+		},
+		{
+			"name": "image collide",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"=IMAGE COLLIDE(x1,y1,b1_addr,img1,x2,y2,b2_addr,img2)"
+			],
+			"doc": [
+				"Pixel perfect collision detection command which performs a check between 2 images. Returns 1 if the images collide, 0 if they don't. x1,y1,b1_addr and img1 are the coordinates, start address and image number of the first image. The remaining parameters are the same but for the second image.",
+				"",
+				"```stos",
+				"C=image collide(SPR1X,SPR1Y,start(5),1,SPR2X,SPR2Y,start(5),6)",
+				"```"
+			]
+		},
+		{
+			"name": "image mcollide",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Control",
+			"syntax": [
+				"=IMAGE MCOLLIDE(x1,y1,b1_addr,x0_addr,y0_addr,b2_addr,i0_addr,num)"
+			],
+			"doc": [
+				"A quick method of checking for collisions between one image and many others using intersecting rectangles. x1,y1 and b1_addr=coordinates and address of the image to check. x0_addr,y0_addr and b2_addr=address of first coordinates and address of images to check against. i0_addr and num=address of first image number to check and number of images to check.",
+				"",
+				"```stos",
+				"C=image mcollide(SPR1X,SPR1Y,start(5),varptr(x(1)),varptr(y(1)),start(5),varptr(i(1)),10)",
+				"```"
+			]
+		},
+		{
+			"name": "jagjoy",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Control",
+			"syntax": [
+				"=JAGJOY(n)"
+			],
+			"doc": [
+				"Returns a bit pattern representing the directions and buttons currently pressed on a connected Jaguar joypad (See docs for bit values). n is 0-1 representing which port to check.",
+				"",
+				"```stos",
+				"J=jagjoy(0)",
+				"```"
+			]
+		},
+		{
+			"name": "col",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Misty",
+			"syntax": [
+				"=COL scr,x,y"
+			],
+			"doc": [
+				"Get the colour index of point x,y at screen address scr. Faster than STOS\"\"point\"\" command.",
+				"",
+				"```stos",
+				"print col(start(14),100,85)",
+				"```"
+			]
+		},
+		{
+			"name": "dot",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Misty",
+			"syntax": [
+				"DOT scr,x,y,c"
+			],
+			"doc": [
+				"Plot a point of colour index c at coordinates x,y of screen address scr. Faster than STOS\"\"plot\"\" command.",
+				"",
+				"```stos",
+				"dot logic,rnd(319),rnd(199),rnd(15)",
+				"```"
+			]
+		},
+		{
+			"name": "fastcopy",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Misty",
+			"syntax": [
+				"FASTCOPY scr1,scr2"
+			],
+			"doc": [
+				"Copy screen address scr1 to scr2. Faster than STOS\"\"screen copy\"\" command.",
+				"",
+				"```stos",
+				"fastcopy start(14),logic",
+				"```"
+			]
+		},
+		{
+			"name": "skopy",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Misty",
+			"syntax": [
+				"SKOPY n,scr1,x1,y1,x2,y2,scr2,x3,y3"
+			],
+			"doc": [
+				"Copy rectangular section from screen address scr1 to scr2. n is the bitplanes from 1-4. Faster than STOS\"\"screen copy\"\" command.",
+				"",
+				"```stos",
+				"skopy 4,logic,0,0,32,15,physic,160,100",
+				"```"
+			]
+		},
+		{
+			"name": "floprd",
+			"kind": "keyword",
+			"category": "Directories",
+			"source": "Misty",
+			"syntax": [
+				"FLOPRD buf,numsecs,side,track,sector,drive"
+			],
+			"doc": [
+				"Read numsecs sectors from disc starting at sector and store at buf. drive is 0-1 representing A and B.",
+				"",
+				"```stos",
+				"floprd start(10),1,0,0,1,0",
+				"```"
+			]
+		},
+		{
+			"name": "flopwrt",
+			"kind": "keyword",
+			"category": "Directories",
+			"source": "Misty",
+			"syntax": [
+				"FLOPWRT buf,numsecs,side,track,sector,drive"
+			],
+			"doc": [
+				"Write numsecs sectors to disc starting at sector from address buf. drive is 0-1 representing A and B.",
+				"",
+				"```stos",
+				"flopwrt start(10),1,0,0,1,0",
+				"```"
+			]
+		},
+		{
+			"name": "mediach",
+			"kind": "function",
+			"category": "Directories",
+			"source": "Misty",
+			"syntax": [
+				"=MEDIACH (d)"
+			],
+			"doc": [
+				"Checks whether disc in drive d has been changed. Returns 0-2 where 0=Definitely changed, 1=Maybe changed, 2=Not changed. d is 0-1 representing A and B.",
+				"",
+				"```stos",
+				"print mediach (0)",
+				"```"
+			]
+		},
+		{
+			"name": "hardkey",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "Misty",
+			"syntax": [
+				"=HARDKEY"
+			],
+			"doc": [
+				"Returns the contents of the hardware keyboard register",
+				"",
+				"```stos",
+				"repeat : until hardkey=57",
+				"```"
+			]
+		},
+		{
+			"name": "mouseoff",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "Misty",
+			"syntax": [
+				"MOUSEOFF"
+			],
+			"doc": [
+				"Completely disable mouse reporting. Re-enable with\"\"mouseon\"\".",
+				"",
+				"```stos",
+				"mouseoff",
+				"```"
+			]
+		},
+		{
+			"name": "mouseon",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "Misty",
+			"syntax": [
+				"MOUSEON"
+			],
+			"doc": [
+				"Enables mouse reporting after a call to\"\"mouseoff\"\".",
+				"",
+				"```stos",
+				"mouseon",
+				"```"
+			]
+		},
+		{
+			"name": "freq",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Misty",
+			"syntax": [
+				"=FREQ"
+			],
+			"doc": [
+				"Return the frequency of the monitor (50 or 60). In mono mode always returns 70.",
+				"",
+				"```stos",
+				"print freq",
+				"```"
+			]
+		},
+		{
+			"name": "resvalid",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Misty",
+			"syntax": [
+				"=RESVALID"
+			],
+			"doc": [
+				"Returns true is the reset vector is set and false otherwise.",
+				"",
+				"```stos",
+				"if resvalid then print \"Lard!\"",
+				"```"
+			]
+		},
+		{
+			"name": "setrtim",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "Misty",
+			"syntax": [
+				"SETRTIM x"
+			],
+			"doc": [
+				"Sets the value of the real timer.",
+				"",
+				"```stos",
+				"setrtim 0",
+				"```"
+			]
+		},
+		{
+			"name": "rtim",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Misty",
+			"syntax": [
+				"=RTIM"
+			],
+			"doc": [
+				"Returns the value of the real timer.",
+				"",
+				"```stos",
+				"print rtim",
+				"```"
+			]
+		},
+		{
+			"name": "warmboot",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "Misty",
+			"syntax": [
+				"WARMBOOT"
+			],
+			"doc": [
+				"Causes a reset, as if you had pressed the reset button.",
+				"",
+				"```stos",
+				"if g$=\"Q\" then warmboot",
+				"```"
+			]
+		},
+		{
+			"name": "aesin",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Misty",
+			"syntax": [
+				"=AESIN"
+			],
+			"doc": [
+				"Returns true if GEM is initialised, false if not.",
+				"",
+				"```stos",
+				"if aesin then ?\"GEM initialised.\"",
+				"```"
+			]
+		},
+		{
+			"name": "blitter",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Misty",
+			"syntax": [
+				"=BLITTER"
+			],
+			"doc": [
+				"Returns true if the computer has a blitter chip, false if not.",
+				"",
+				"```stos",
+				"if blitter then ?\"Blitter found\"",
+				"```"
+			]
+		},
+		{
+			"name": "silence",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Misty",
+			"syntax": [
+				"SILENCE"
+			],
+			"doc": [
+				"Stops all sounds.",
+				"",
+				"```stos",
+				"silence",
+				"```"
+			]
+		},
+		{
+			"name": "kbshift",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "Misty",
+			"syntax": [
+				"=KBSHIFT"
+			],
+			"doc": [
+				"Returns the values of the shift+special keys.",
+				"",
+				"```stos",
+				"repeat : until kbshift=3",
+				"```"
+			]
+		},
+		{
+			"name": "kopy",
+			"kind": "keyword",
+			"category": "Machine level",
+			"source": "Misty",
+			"syntax": [
+				"KOPY src,dst,size"
+			],
+			"doc": [
+				"Faster version of the STOS\"\"copy\"\" command. Copy size number of bytes from address src to dst. size must be even.",
+				"",
+				"```stos",
+				"kopy back,logic,32000",
+				"```"
+			]
+		},
+		{
+			"name": "bob",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Missing Link",
+			"syntax": [
+				"BOB x1,y1,x2,y2,0,1",
+				"BOB scr,gadr,img,x,y,0,0"
+			],
+			"doc": [
+				"Fast sprite command. First version sets up rectangular clipping area. Second version displays image number img at screen address scr at position x,y. gadr is the graphics data address.",
+				"",
+				"```stos",
+				"bob 16,16,304,184,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "joey",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Missing Link",
+			"syntax": [
+				"JOEY x1,y1,x2,y2,0,1",
+				"JOEY scr,gadr,img,x,y,col,0"
+			],
+			"doc": [
+				" Fast one-colour sprite command. First version sets up rectangular clipping area. Second version displays image number img at screen address scr at position x,y with colour col. gadr is the graphics data address.",
+				"",
+				"```stos",
+				"joey 16,16,304,184,0,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "b height",
+			"kind": "function",
+			"category": "Sprites",
+			"source": "Missing Link",
+			"syntax": [
+				"=B HEIGHT gadr,num"
+			],
+			"doc": [
+				"Return the height of bob/joey number num at graphics address gadr.",
+				"",
+				"```stos",
+				"H=b height start(5),1",
+				"```"
+			]
+		},
+		{
+			"name": "b width",
+			"kind": "function",
+			"category": "Sprites",
+			"source": "Missing Link",
+			"syntax": [
+				"=B WIDTH gadr,num"
+			],
+			"doc": [
+				"Return the width of bob/joey number num at graphics address gadr.",
+				"",
+				"```stos",
+				"W=b width start(5),1",
+				"```"
+			]
+		},
+		{
+			"name": "world",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"WORLD x1,y1,x2,y2,0,1",
+				"WORLD scr,gadr,madr,x,y,0"
+			],
+			"doc": [
+				"Map scrolling command. First version sets scrolling area. Second displays a map on screen address scr at x and y coordinates of the defined map data. gadr is the graphics address. madr is the map block data address.",
+				"",
+				"```stos",
+				"world 32,10,288,190,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "landscape",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"LANDSCAPE x1,y1,x2,y2,0,1",
+				"LANDSCAPE scr,gadr,madr,x,y,0"
+			],
+			"doc": [
+				"Map scrolling command, mainly for vertical scrolling. First version sets scrolling area. Second displays a map on screen address scr at x and y coordinates of the defined map data. gadr is the graphics address. madr is the map block data address. x is rounded down to nearest 16.",
+				"",
+				"```stos",
+				"landscape 32,10,288,190,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "win block amount",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=WIN BLOCK AMOUNT (madr,x1,y1,x2,y2,blk)"
+			],
+			"doc": [
+				"Count the number of times map block blk occurs in a map. Affects only the window defined by the given coordinates. madr=map block data address.",
+				"",
+				"```stos",
+				"R=win block amount(start(10),0,0,320,200,5)",
+				"```"
+			]
+		},
+		{
+			"name": "win xy block",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"WIN XY BLOCK madr,x1,y1,x2,y2,xadr,yadr,blk,num"
+			],
+			"doc": [
+				"Store all of the co-ordinates of of a given block in a STOS array. Affects only the window defined by the given coordinates. madr is the map block data address. xaddr and yaddr are the addresses of the x and y arrays. blk is the block number to store and num is the number of blocks to store.",
+				"",
+				"```stos",
+				"win xy block start(10),0,0,320,200,varptr(X(0)), varptr(Y(0)),5,R",
+				"```"
+			]
+		},
+		{
+			"name": "win replace blocks",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"WIN REPLACE BLOCKS madr,x1,y1,x2,y2,blk1,blk2"
+			],
+			"doc": [
+				"Replace all occurrences of map block blk1 with blk2. Affects only the window defined by the given coordinates. madr=map block data address.",
+				"",
+				"```stos",
+				"win replace blocks start(10),0,0,320,200,5,0",
+				"```"
+			]
+		},
+		{
+			"name": "win replace range",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"WIN REPLACE RANGE madr,x1,y1,x2,y2,min,max,blk"
+			],
+			"doc": [
+				"Replace all map blocks within a given range with another block. Affects only the window defined by the given coordinates. madr=map block data address. min=lowest block. max=highest block. num=block to replace with.",
+				"",
+				"```stos",
+				"win replace range start(10),0,0,320,200,7,10,5",
+				"```"
+			]
+		},
+		{
+			"name": "set block",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"SET BLOCK madr,x,y,blk"
+			],
+			"doc": [
+				"Set the map block at x,y to block number blk. madr is the map block data address.",
+				"",
+				"```stos",
+				"set block start(6),160,Y+100,0",
+				"```"
+			]
+		},
+		{
+			"name": "which block",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=WHICH BLOCK(madr,x,y)"
+			],
+			"doc": [
+				"Returns the block number at map block coords x,y. madr is the map block data address.",
+				"",
+				"```stos",
+				"if which block(start(6),160,Y+100)=1 then bell",
+				"```"
+			]
+		},
+		{
+			"name": "replace blocks",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"REPLACE BLOCKS madr,blk1,blk2"
+			],
+			"doc": [
+				"Replace all occurrences of map block blk1 with blk2. madr is the map block data address.",
+				"",
+				"```stos",
+				"replace blocks start(6),5,20",
+				"```"
+			]
+		},
+		{
+			"name": "block amount",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=BLOCK AMOUNT(madr,blk)"
+			],
+			"doc": [
+				"Count the number of times map block blk occurs in a map. madr is the map block data address.",
+				"",
+				"```stos",
+				"A=block amount(start(6),4)",
+				"```"
+			]
+		},
+		{
+			"name": "xy block",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"XY BLOCK madr,xadr,yadr,blk,num"
+			],
+			"doc": [
+				"Store all of the co-ordinates of of a given block in a STOS array. madr is the map block data address. xaddr and yaddr are the addresses of the x and y arrays. blk is the block number to store and num is the number of blocks to store.",
+				"",
+				"```stos",
+				"xy block start(6),varptr(X(0)),varptr(Y(0)),4,A",
+				"```"
+			]
+		},
+		{
+			"name": "x limit",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=X LIMIT(madr,x1,x2)"
+			],
+			"doc": [
+				"Return the maximum width of a map. madr is the map block data address. x1 and x2 is the window width setup with the\"\"world\"\" or\"\"landscape\"\" command.",
+				"",
+				"```stos",
+				"MX=x limit(start(6),0,256)",
+				"```"
+			]
+		},
+		{
+			"name": "y limit",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=Y LIMIT(madr,y1,y2)"
+			],
+			"doc": [
+				"Return the maximum height of a map. madr is the map block data address. y1 and y2 is the window height setup with the\"\"world\"\" or\"\"landscape\"\" command.",
+				"",
+				"```stos",
+				"MY=y limit(start(6),0,160)",
+				"```"
+			]
+		},
+		{
+			"name": "map toggle",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=MAP TOGGLE(madr)"
+			],
+			"doc": [
+				"Convert 'landscape' map data to 'world' map data and vice versa. Ignore the value returned.",
+				"",
+				"```stos",
+				"N=map toggle(start(6))",
+				"```"
+			]
+		},
+		{
+			"name": "text",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Missing Link",
+			"syntax": [
+				"TEXT scr,font,tadr,x,y"
+			],
+			"doc": [
+				"Print text on one bitplane at screen position x,y. scr is the screen address. font is the font number. tadr is the address of the text. Text at tadr must end in a chr$(0).",
+				"",
+				"```stos",
+				"text logic,0,varptr(T$),10,10",
+				"```"
+			]
+		},
+		{
+			"name": "string",
+			"kind": "keyword",
+			"category": "Text",
+			"source": "Missing Link",
+			"syntax": [
+				"STRING(num)"
+			],
+			"doc": [
+				"Quickly convert number num to a string. Returns the address of the string. May be used directly with the\"\"tadr\"\" command.",
+				"",
+				"```stos",
+				"ADR=string(T)",
+				"```"
+			]
+		},
+		{
+			"name": "wipe",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Missing Link",
+			"syntax": [
+				"WIPE scr"
+			],
+			"doc": [
+				"Clear the screen. Faster than the STOS\"\"cls\"\" command.",
+				"",
+				"```stos",
+				"wipe logic",
+				"```"
+			]
+		},
+		{
+			"name": "tile",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"TILE scr,gadr,img,x,y"
+			],
+			"doc": [
+				"Fill screen at address scr with 16x16 tiles. gadr is the graphics data address. img is the image number. x and y are the 'virtual' coordinates to draw from.",
+				"",
+				"```stos",
+				"tile logic,start(9),0,x mouse,y mouse",
+				"```"
+			]
+		},
+		{
+			"name": "mozaic",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"MOZAIC scr,gadr,img,x1,y1,x2,y2,x,y"
+			],
+			"doc": [
+				"Fill a defined window on a screen at address scr with 16x16 tiles. gadr is the graphics data address. img is the image number. x1,y1,x2,y2 are the window top-left and bottom-right coordinates. x and y are the 'virtual' coordinates to draw from.",
+				"",
+				"```stos",
+				"mozaic logic,start(9),0,32,16,288,176,x mouse,y mouse",
+				"```"
+			]
+		},
+		{
+			"name": "spot",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"SPOT scr,x,y,colr"
+			],
+			"doc": [
+				"Draws a point on screen address scr add coordinates x,y using colour index colr. Replacement for the STOS\"\"PLOT\"\" command.",
+				"",
+				"```stos",
+				"spot logic,x mouse,y mouse,1",
+				"```"
+			]
+		},
+		{
+			"name": "reflect",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"REFLECT scr1,y1,y2,scr2,y3"
+			],
+			"doc": [
+				"Produce a rippling water effect on the screen at address scr2. scr1 is the source screen address. y1 and y2 are the top and bottom line to reflect between. y3 is the line on scr2 to start the reflection.",
+				"",
+				"```stos",
+				"reflect logic,0,83,logic,84",
+				"```"
+			]
+		},
+		{
+			"name": "wash",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"WASH scr,x1,y1,x2,y2"
+			],
+			"doc": [
+				"Clear a given rectangular area of a screen at address scr. Faster than the STOS\"\"cls\"\" command.",
+				"",
+				"```stos",
+				"wash logic,0,0,320,200",
+				"```"
+			]
+		},
+		{
+			"name": "blit",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"BLIT scr1,x1,y1,x2,y2,scr2,x3,y3"
+			],
+			"doc": [
+				"Copy a given rectangular area of a screen at address scr to position x3,y3 of a screen at address scr2. x coordinates must be multiples of 16. Faster than the STOS\"\"screen copy\"\" command.",
+				"",
+				"```stos",
+				"blit logic,0,0,320,200,back,0,0",
+				"```"
+			]
+		},
+		{
+			"name": "m blit",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"M BLIT scr1,x1,y1,x2,y2,scr2,x3,y3"
+			],
+			"doc": [
+				"Merge a given rectangular area of a screen at address scr onto position x3,y3 of a screen at address scr2. x coordinates must be multiples of 16.",
+				"",
+				"```stos",
+				"m blit logic,0,0,320,200,back,0,0",
+				"```"
+			]
+		},
+		{
+			"name": "palt",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=PALT(gadr)"
+			],
+			"doc": [
+				"Return the palette data address of a STOS sprite bank or Missing Link graphics bank.",
+				"",
+				"```stos",
+				"D=palt(start(1))",
+				"```"
+			]
+		},
+		{
+			"name": "palsplit",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"PALSPLIT md,cadr,y,hig,num"
+			],
+			"doc": [
+				"Split the palette at various given points on the screen so that different sections of the screen can have a separate palette. md=the mode, 1=on, 0=off. cadr=the palette data address. y=starting scanline. hig=Number of scanlines to split over. num=number of palette splits.",
+				"",
+				"```stos",
+				"palsplit 1,physic,100,1,1",
+				"```"
+			]
+		},
+		{
+			"name": "floodpal",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"FLOODPAL colr"
+			],
+			"doc": [
+				"Quickly fill the palette with a given colour. colr=the colour to use.",
+				"",
+				"```stos",
+				"floodpal c",
+				"```"
+			]
+		},
+		{
+			"name": "brightest",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=BRIGHTEST (padr)"
+			],
+			"doc": [
+				"Returns the brightest colour in a palette. padr=the palette address.",
+				"",
+				"```stos",
+				"C=brightest(logic+32000)",
+				"```"
+			]
+		},
+		{
+			"name": "dload",
+			"kind": "function",
+			"category": "Files",
+			"source": "Missing Link",
+			"syntax": [
+				"=DLOAD (fadr,adr,ofs,num)"
+			],
+			"doc": [
+				"Load a given amount of bytes from a file from a given offset. fadr=address of the filename (with a 0-byte at the end). adr=address to load to. ofs=offset to start loading from within the file. num=number of bytes to read.",
+				"",
+				"```stos",
+				"L=dload(varptr(F$),back,0,32032)",
+				"```"
+			]
+		},
+		{
+			"name": "dsave",
+			"kind": "function",
+			"category": "Files",
+			"source": "Missing Link",
+			"syntax": [
+				"=DSAVE (fadr,adr,ofs,num)"
+			],
+			"doc": [
+				"Save a given amount of bytes to a file to a given file offset. fadr=address of the filename (with a 0-byte at the end). adr=address to save from. ofs=offset to start saving to within the file. num=number of bytes to write.",
+				"",
+				"```stos",
+				"L=dsave(varptr(F$),physic,0,32032)",
+				"```"
+			]
+		},
+		{
+			"name": "real length",
+			"kind": "function",
+			"category": "Files",
+			"source": "Missing Link",
+			"syntax": [
+				"=REAL LENGTH (fadr)"
+			],
+			"doc": [
+				"Return the depacked size of a packed disk file. fadr=address of the filename (with a 0-byte at the end)",
+				"",
+				"```stos",
+				"SZ=real length(varptr(F$))",
+				"```"
+			]
+		},
+		{
+			"name": "bank load",
+			"kind": "keyword",
+			"category": "Memory Banks",
+			"source": "Missing Link",
+			"syntax": [
+				"BANK LOAD fadr,adr,num"
+			],
+			"doc": [
+				"Load a file from within a Missing Link bank file on disk into a given address. Returns the number of bytes loaded. fadr=address of the filename (with a 0-byte at the end). adr=address to load to. num=file to load from the Missing Link bank file.",
+				"",
+				"```stos",
+				"bank load varptr(f$),start(10),4",
+				"```"
+			]
+		},
+		{
+			"name": "bank copy",
+			"kind": "keyword",
+			"category": "Memory Banks",
+			"source": "Missing Link",
+			"syntax": [
+				"BANK COPY adr1,adr2,num"
+			],
+			"doc": [
+				"Copy a file from within a Missing Link bank file which has been previously BLOADed into memory to a given address. Returns the number of bytes saved. adr1=Missing-Link bank file source address. adr2=destination address. num=bank number to load.",
+				"",
+				"```stos",
+				"bank copy start(10),physic,6",
+				"```"
+			]
+		},
+		{
+			"name": "bank length",
+			"kind": "function",
+			"category": "Memory Banks",
+			"source": "Missing Link",
+			"syntax": [
+				"=BANK LENGTH (fadr,num)"
+			],
+			"doc": [
+				"Return the length of an individual file from a within a Missing Link bank file on disk. fadr=address of the filename (with a 0-byte at the end). num=file within the Missing Link bank file.",
+				"",
+				"```stos",
+				"L=bank length(varptr(F$),4)",
+				"```"
+			]
+		},
+		{
+			"name": "bank size",
+			"kind": "function",
+			"category": "Memory Banks",
+			"source": "Missing Link",
+			"syntax": [
+				"=BANK SIZE (adr,num)"
+			],
+			"doc": [
+				"Return the length of an individual file from a within a Missing Link bank file loaded into memory. adr=address of the Missing Link bank file in memory. num=file within the Missing Link bank file.",
+				"",
+				"```stos",
+				"L=bank size(start(10),5)",
+				"```"
+			]
+		},
+		{
+			"name": "digiplay",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Missing Link",
+			"syntax": [
+				"DIGIPLAY md,sadr,sz,freq,lp"
+			],
+			"doc": [
+				"Play a sampled sound. md=the mode, 1=on, 0=off, sadr=address of the sample. sz=size of the sample. freq=frequency in KHz from 3-25. lp=loop flag, 1=on, 0=off",
+				"",
+				"```stos",
+				"digiplay 1,back,32000,10,1",
+				"```"
+			]
+		},
+		{
+			"name": "samsign",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Missing Link",
+			"syntax": [
+				"SAMSIGN sadr,sz"
+			],
+			"doc": [
+				"Convert between signed and unsigned sample formats. sadr=address of the sample. sz=size of the sample",
+				"",
+				"```stos",
+				"samsign back,32000",
+				"```"
+			]
+		},
+		{
+			"name": "musauto",
+			"kind": "function",
+			"category": "Sound",
+			"source": "Missing Link",
+			"syntax": [
+				"=MUSAUTO (adr,num,sz)"
+			],
+			"doc": [
+				"Play various chip music formats. Returns the music type. adr=address of music file. num=music number if applicable. sz=size of the music file.",
+				"",
+				"```stos",
+				"N=musauto(start(10),1,L)",
+				"```"
+			]
+		},
+		{
+			"name": "musplay",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Missing Link",
+			"syntax": [
+				"MUSPLAY adr,num,offset"
+			],
+			"doc": [
+				"Play some chip music which the\"\"musauto\"\" command does not recognise. adr=address of music file. num=music number if applicable. offset=the play offset.",
+				"",
+				"```stos",
+				"musplay start(10),1,6",
+				"```"
+			]
+		},
+		{
+			"name": "p on",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"P ON"
+			],
+			"doc": [
+				"Initialise the twin-joystick driver.",
+				"",
+				"```stos",
+				"p on",
+				"```"
+			]
+		},
+		{
+			"name": "p stop",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"P STOP"
+			],
+			"doc": [
+				"Turn off the twin-joystick driver.",
+				"",
+				"```stos",
+				"p stop",
+				"```"
+			]
+		},
+		{
+			"name": "p joy",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"=P JOY (n)"
+			],
+			"doc": [
+				"Return the state of the twin-joystick port number n. Same usage as STOS\"\"joy\"\" command.",
+				"",
+				"```stos",
+				"J=p joy (0)",
+				"```"
+			]
+		},
+		{
+			"name": "p up",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"=P UP (n)"
+			],
+			"doc": [
+				"Returns 1 if the twin-joystick in port number n is being pushed up, 0 if not.",
+				"",
+				"```stos",
+				"J=p up (0)",
+				"```"
+			]
+		},
+		{
+			"name": "p down",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"=P DOWN (n)"
+			],
+			"doc": [
+				"Returns 1 if the twin-joystick in port number n is being pushed down, 0 if not.",
+				"",
+				"```stos",
+				"J=p down (0)",
+				"```"
+			]
+		},
+		{
+			"name": "p left",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"=P LEFT (n)"
+			],
+			"doc": [
+				"Returns 1 if the twin-joystick in port number n is being pushed left, 0 if not.",
+				"",
+				"```stos",
+				"J=p left (0)",
+				"```"
+			]
+		},
+		{
+			"name": "p right",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"=P RIGHT (n)"
+			],
+			"doc": [
+				"Returns 1 if the twin-joystick in port number n is being pushed right, 0 if not.",
+				"",
+				"```stos",
+				"J=p right (0)",
+				"```"
+			]
+		},
+		{
+			"name": "p fire",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "Missing Link",
+			"syntax": [
+				"=P FIRE (n)"
+			],
+			"doc": [
+				"Returns 1 if the twin-joystick in port number n has the fire button pressed, 0 if not.",
+				"",
+				"```stos",
+				"J=p fire (0)",
+				"```"
+			]
+		},
+		{
+			"name": "depack",
+			"kind": "function",
+			"category": "Files",
+			"source": "Missing Link",
+			"syntax": [
+				"=DEPACK (adr)"
+			],
+			"doc": [
+				"Depack a file packed with any of the common packers. Returns the length of the depacked file or 0 if it was not packed. adr=packed file address, this is also where it is unpacked to.",
+				"",
+				"```stos",
+				"L=depack(back)",
+				"```"
+			]
+		},
+		{
+			"name": "compstate",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Missing Link",
+			"syntax": [
+				"=COMPSTATE"
+			],
+			"doc": [
+				"Returns true if the program is compiled and false otherwise.",
+				"",
+				"```stos",
+				"if not(compstate) then print \"In BASIC\"",
+				"```"
+			]
+		},
+		{
+			"name": "relocate",
+			"kind": "keyword",
+			"category": "Machine level",
+			"source": "Missing Link",
+			"syntax": [
+				"RELOCATE padr"
+			],
+			"doc": [
+				"Alter an executable program to run from any given address. padr=the program address within memory.",
+				"",
+				"```stos",
+				"relocate back",
+				"```"
+			]
+		},
+		{
+			"name": "boundary",
+			"kind": "function",
+			"category": "Maths",
+			"source": "Missing Link",
+			"syntax": [
+				"=BOUNDARY (n)"
+			],
+			"doc": [
+				"Round a number down to its nearest 16-pixel boundary. Quicker than the STOS\"\"X=X/16*16\"\" equivalent. n=number to round down.",
+				"",
+				"```stos",
+				"print boundary(x mouse)",
+				"```"
+			]
+		},
+		{
+			"name": "overlap",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=OVERLAP (x1,y1,x2,y2,wd1,hg1,wd2,hg2)"
+			],
+			"doc": [
+				"Check for collisions between two rectangular areas. x1,y1=top-left of first rectangle. Returns true if collision detected. x2,y2=top-left of second rectangle. w1,h1=width/height of first rectangle. w1,h1=width/height of second rectangle.",
+				"",
+				"```stos",
+				"if overlap(x mouse,y mouse,144,84,16,16,32,32) then bell",
+				"```"
+			]
+		},
+		{
+			"name": "reboot",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "Missing Link",
+			"syntax": [
+				"REBOOT n"
+			],
+			"doc": [
+				"Will reset the machine and clear everything including ram-disks and reset-resident programs.",
+				"",
+				"```stos",
+				"reboot 0",
+				"```"
+			]
+		},
+		{
+			"name": "replace range",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"REPLACE RANGE madr,min,max,blk"
+			],
+			"doc": [
+				"Replace all map blocks within a given range with another block. madr=map block data address. min=lowest block. max=highest block. num=block to replace with.",
+				"",
+				"```stos",
+				"replace range start(10),5,10,0",
+				"```"
+			]
+		},
+		{
+			"name": "bullet",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"BULLET scr,x,y,col"
+			],
+			"doc": [
+				"Draws a 2x2 pixel box at coordinates x,y. scr=Screen address. col=Colour index.",
+				"",
+				"```stos",
+				"bullet logic,x mouse,y mouse,rnd(15)",
+				"```"
+			]
+		},
+		{
+			"name": "many bob",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Missing Link",
+			"syntax": [
+				"MANY BOB x1,y1,x2,y2,0,0,0,0,0,1",
+				"MANY BOB scr,gadr,imgadr,xadr,yadr,statadr,xoff,yoff,num,0"
+			],
+			"doc": [
+				"Draws a series of bobs without having to use a loop. First version sets the clipping area. Second version draw bobs at screen address scr. gadr=Graphics data address. xadr and yadr=Addresses of arrays containing x and y coords. imgadr=Address of array with image numbers. statadr=Address of array containing data how to draw the bobs. xoff and yoff=How much to subtract from x and y coords. num=Number of bobs to draw.",
+				"",
+				"```stos",
+				"many bob logic,start(1),varptr(IMG(0)),varptr(X(0)), varptr(Y(0)),varptr(FLAG(0)),0,0,9,0",
+				"```"
+			]
+		},
+		{
+			"name": "many joey",
+			"kind": "keyword",
+			"category": "Sprites",
+			"source": "Missing Link",
+			"syntax": [
+				"MANY JOEY x1,y1,x2,y2,0,0,0,0,0,1",
+				"MANY JOEY scr,gadr,imgadr,xadr,yadr,statadr,xoff,yoff,num,0"
+			],
+			"doc": [
+				"Draws a series of joeys without having to use a loop. First version sets the clipping area. Second version draw joeys at screen address scr. gadr=Graphics data address. xadr and yadr=Addresses of arrays containing x and y coords. imgadr=Address of array with image numbers. statadr=Address of array containing data how to draw the joeys. coladr=Address of array containing colour values. xoff and yoff=How much to subtract from x and y coords. num=Number of joeys to draw.",
+				"",
+				"```stos",
+				"many joey logic,start(1),varptr(IMG(0)),varptr(X(0)), varptr(Y(0)),varptr(FLAG(0)),varptr(CL(0)),0,0,9,0",
+				"```"
+			]
+		},
+		{
+			"name": "many bullet",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"MANY BULLET scr,xadr,yady,statadr,coladr,xoff,yoff,num"
+			],
+			"doc": [
+				"Draws a series of bullets without having to use a loop. scr=screen address. xadr and yadr=Addresses of arrays containing x and y coords. statadr=Address of array containing data how to draw the bullets. coladr=Address of array containing colour values. xoff and yoff=How much to subtract from x and y coords. num=Number of bullets to draw.",
+				"",
+				"```stos",
+				"many bullet logic,varptr(X(0)),varptr(Y(0)),varptr(S(0)),varptr(CL(0)),0,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "many spot",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"MANY SPOT scr,xadr,yady,statadr,coladr,xoff,yoff,num"
+			],
+			"doc": [
+				"Draws a series of dots without having to use a loop. scr=screen address. xadr and yadr=Addresses of arrays containing x and y coords. statadr=Address of array containing data how to draw the dots. coladr=Address of array containing colour values. xoff and yoff=How much to subtract from x and y coords. num=Number of dots to draw.",
+				"",
+				"```stos",
+				"many spot logic,varptr(X(0)),varptr(Y(0)),varptr(S(0)),varptr(CL(0)),0,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "many overlap",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"=MANY OVERLAP x1,y1,xadr,yadr,wd1,hg1,wd2,hg2,statadr,imgadr,stval,imgval,num"
+			],
+			"doc": [
+				"Check for many collisions. x1,y1=top-left of rectangle to check against. xadr,yadr=pointers to X and Y coord arrays, wd1,hg1=width/height of first object. wd2,hg2=width/height of all other objects. statadr=pointer to array holding object status. imgadr=address of array with imgage numbers. STVAL value to put in statadr if collision occurs. imgval=value to put in imgadr if collision occurs. num=number of collisions to check. Returns total number of collisions.",
+				"",
+				"```stos",
+				"R=many overlap(XM,YM,varptr(X(0)),varptr(Y(0)), 16,16,32,24,varptr(STAT(0)),varptr(IMG(0)), 2,5,99)",
+				"```"
+			]
+		},
+		{
+			"name": "many add",
+			"kind": "keyword",
+			"category": "Variables",
+			"source": "Missing Link",
+			"syntax": [
+				"MANY ADD xadr,vadr,num,lval,uval"
+			],
+			"doc": [
+				"Do multiple additions on an array. xadr=Address of array to add values to. vadr=Address of values to add to corresponding element in xadr, or number less thn 32000. num=Number of array elements. lval=Lower limit for array elements. uval=Upper limit for array elements.",
+				"",
+				"```stos",
+				"many add varptr(X(0)),varptr(NUM(0)),99,0,319",
+				"```"
+			]
+		},
+		{
+			"name": "many inc",
+			"kind": "keyword",
+			"category": "Variables",
+			"source": "Missing Link",
+			"syntax": [
+				"MANY INC xadr,num,lval,uval"
+			],
+			"doc": [
+				"Increment many array elements by one. xadr=Address of array to increment. num=Number of array elements. lval=Lower limit for array elements. uval=Upper limit for array elements.",
+				"",
+				"```stos",
+				"many inc varptr(X(0)),99,0,319",
+				"```"
+			]
+		},
+		{
+			"name": "many dec",
+			"kind": "keyword",
+			"category": "Variables",
+			"source": "Missing Link",
+			"syntax": [
+				"MANY DEC xadr,num,lval,uval"
+			],
+			"doc": [
+				"Decrement many array elements by one. xadr=Address of array to decrement. num=Number of array elements. lval=Lower limit for array elements. uval=Upper limit for array elements.",
+				"",
+				"```stos",
+				"many dec varptr(X(0)),99,0,319",
+				"```"
+			]
+		},
+		{
+			"name": "hertz",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Missing Link",
+			"syntax": [
+				"=HERTZ"
+			],
+			"doc": [
+				"Returns the current screen frequency.",
+				"",
+				"```stos",
+				"H=hertz",
+				"```"
+			]
+		},
+		{
+			"name": "set hertz",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "Missing Link",
+			"syntax": [
+				"SET HERTZ freq"
+			],
+			"doc": [
+				"Set monitor frequency. freq must be 50 or 60.",
+				"",
+				"```stos",
+				"set hertz 50",
+				"```"
+			]
+		},
+		{
+			"name": "raster",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"RASTER flag,coladr,line,wid,num,col"
+			],
+			"doc": [
+				"Change one colour index on the screen between scanlines. flag=Turn effect on or off: 1=on, 0=off. coladr=Address of colour data. line=Line to start on. wid=number of lines between colour changes. num=Number of colour changes. col=Palette index to change.",
+				"",
+				"```stos",
+				"raster 1,start(10)+H,1,1,199,0",
+				"```"
+			]
+		},
+		{
+			"name": "display pc1",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Missing Link",
+			"syntax": [
+				"DISPLAY PC1 adr,scr"
+			],
+			"doc": [
+				"Display a PC1 (degas low resolution) picture which is stored in a memory bank. adr=Address of the picture. scr=Destination screen address.",
+				"",
+				"```stos",
+				"display PC1 start(5),physic",
+				"```"
+			]
+		},
+		{
+			"name": "mostly harmless",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "Missing Link",
+			"syntax": [
+				"=MOSTLY HARMLESS(1,2,3,4,5)"
+			],
+			"doc": [
+				"Place this line in your AUTOEXEC.BAS to turn off the Missing Link registration reminder.",
+				"",
+				"```stos",
+				"A=mostly harmless(1,2,3,4,5)",
+				"```"
+			]
+		},
+		{
+			"name": "trackplay",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Ninja Tracker",
+			"syntax": [
+				"TRACKPLAY addr"
+			],
+			"doc": [
+				"Starts playing a tracker module at address addr.",
+				"",
+				"```stos",
+				"trackplay start(5)",
+				"```"
+			]
+		},
+		{
+			"name": "vu meter",
+			"kind": "function",
+			"category": "Sound",
+			"source": "Ninja Tracker",
+			"syntax": [
+				"=VU METER(channel)"
+			],
+			"doc": [
+				"Returns the volume of the given tracker channel. channel is a number between 1-4.",
+				"",
+				"```stos",
+				"VU=vu meter(1)",
+				"```"
+			]
+		},
+		{
+			"name": "track frequency",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Ninja Tracker",
+			"syntax": [
+				"TRACK FREQUENCY freq"
+			],
+			"doc": [
+				"Set the frequency for playing tracker modules. freq is 5000,8500,12000,14000 or 21000.",
+				"",
+				"```stos",
+				"track frequency 12000",
+				"```"
+			]
+		},
+		{
+			"name": "track pos",
+			"kind": "function",
+			"category": "Sound",
+			"source": "Ninja Tracker",
+			"syntax": [
+				"=TRACK POS"
+			],
+			"doc": [
+				"Returns the current tracker module's position.",
+				"",
+				"```stos",
+				"P=track pos",
+				"```"
+			]
+		},
+		{
+			"name": "track pattern",
+			"kind": "function",
+			"category": "Sound",
+			"source": "Ninja Tracker",
+			"syntax": [
+				"=TRACK PATTERN"
+			],
+			"doc": [
+				"Returns the current tracker module's current pattern.",
+				"",
+				"```stos",
+				"PA=track pattern",
+				"```"
+			]
+		},
+		{
+			"name": "track key",
+			"kind": "function",
+			"category": "Sound",
+			"source": "Ninja Tracker",
+			"syntax": [
+				"=TRACK KEY"
+			],
+			"doc": [
+				"Returns the last key pressed. This command was added because while playing a tracker module the STOS\"\"INKEY$\"\" command is disabled. (NB: This same command exists in the STOS Tracker extension but the parameter is a keycode value. Upon pressing that key, the STOS Tracker interrupt is stopped. The default key for this is UNDO.)",
+				"",
+				"```stos",
+				"K=track key",
+				"```"
+			]
+		},
+		{
+			"name": "track info",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Ninja Tracker",
+			"syntax": [
+				"TRACK INFO"
+			],
+			"doc": [
+				"Displays the Ninja Tracker extension command list. Does not work in compiled programs.",
+				"",
+				"```stos",
+				"track info",
+				"```"
+			]
+		},
+		{
+			"name": "lights on",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "GBP",
+			"syntax": [
+				"LIGHTS ON"
+			],
+			"doc": [
+				"Turn the disk drive light(s) on.",
+				"",
+				"```stos",
+				"lights on",
+				"```"
+			]
+		},
+		{
+			"name": "lights off",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "GBP",
+			"syntax": [
+				"LIGHTS OFF"
+			],
+			"doc": [
+				"Turn the disk drive light(s) off.",
+				"",
+				"```stos",
+				"lights off",
+				"```"
+			]
+		},
+		{
+			"name": "pready",
+			"kind": "function",
+			"category": "Printer",
+			"source": "GBP",
+			"syntax": [
+				"=PREADY"
+			],
+			"doc": [
+				"Returns true of the parallel printer is on-line, or false if it is not.",
+				"",
+				"```stos",
+				"X=pready",
+				"```"
+			]
+		},
+		{
+			"name": "paktype",
+			"kind": "function",
+			"category": "Files",
+			"source": "GBP",
+			"syntax": [
+				"=PAKTYPE addr"
+			],
+			"doc": [
+				"If a packed file is at address addr then this returns the packed file type (See docs for type values). Returns 0 if not a recognised packed file.",
+				"",
+				"```stos",
+				"X=paktype(start(5))",
+				"```"
+			]
+		},
+		{
+			"name": "paksize",
+			"kind": "function",
+			"category": "Files",
+			"source": "GBP",
+			"syntax": [
+				"=PAKSIZE addr"
+			],
+			"doc": [
+				"Returns the uncompressed size of the packed file located at address addr.",
+				"",
+				"```stos",
+				"X=paksize(start(5))",
+				"```"
+			]
+		},
+		{
+			"name": "fastwipe",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "GBP",
+			"syntax": [
+				"FASTWIPE addr"
+			],
+			"doc": [
+				"Fast version of the STOS\"\"cls\"\" command. Clears 32000 bytes starting from addr. Can wipe screens or memory banks.",
+				"",
+				"```stos",
+				"fastwipe logic",
+				"```"
+			]
+		},
+		{
+			"name": "dac volume",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "GBP",
+			"syntax": [
+				"DAC VOLUME vol"
+			],
+			"doc": [
+				"set the main volume of the STE sound output to vol. vol is between 0-40 (40 being the loudest).",
+				"",
+				"```stos",
+				"dac volume 10",
+				"```"
+			]
+		},
+		{
+			"name": "even",
+			"kind": "function",
+			"category": "Maths",
+			"source": "GBP",
+			"syntax": [
+				"=EVEN(num)"
+			],
+			"doc": [
+				"Returns true if num is even, or false if it is odd.",
+				"",
+				"```stos",
+				"I=even(A)",
+				"```"
+			]
+		},
+		{
+			"name": "setpal",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "GBP",
+			"syntax": [
+				"SETPAL addr"
+			],
+			"doc": [
+				"Set the current palette to one stored at address addr.",
+				"",
+				"```stos",
+				"setpal start(10)",
+				"```"
+			]
+		},
+		{
+			"name": "setprt",
+			"kind": "function",
+			"category": "Printer",
+			"source": "GBP",
+			"syntax": [
+				"=SETPRT var"
+			],
+			"doc": [
+				"Set the printer configuration values to the binary value var. (See docs for details.)",
+				"",
+				"```stos",
+				"X=setprt(%000100)",
+				"```"
+			]
+		},
+		{
+			"name": "d crunch",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "GBP",
+			"syntax": [
+				"D CRUNCH addr"
+			],
+			"doc": [
+				"Decompress a packed file stored in address addr to the same address.",
+				"",
+				"```stos",
+				"d crunch start(6)",
+				"```"
+			]
+		},
+		{
+			"name": "elite unpack",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "GBP",
+			"syntax": [
+				"ELITE UNPACK addr1, addr2"
+			],
+			"doc": [
+				"Decompress a compressed Degas Elite (PC?) picture stored in address addr1 a reserved screen bank at address addr2.",
+				"",
+				"```stos",
+				"elite unpack start(11),start(10)",
+				"```"
+			]
+		},
+		{
+			"name": "tiny unpack",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "GBP",
+			"syntax": [
+				"TINY UNPACK addr1, addr2"
+			],
+			"doc": [
+				"Decompress a compressed TINY picture stored in address addr1 a reserved screen bank at address addr2.",
+				"",
+				"```stos",
+				"tiny unpack start(11),start(10)",
+				"```"
+			]
+		},
+		{
+			"name": "ca unpack",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "GBP",
+			"syntax": [
+				"CA UNPACK addr1, addr2"
+			],
+			"doc": [
+				"Decompress a compressed Crack Art picture stored in address addr1 a reserved screen bank at address addr2.",
+				"",
+				"```stos",
+				"ca unpack start(11),start(10)",
+				"```"
+			]
+		},
+		{
+			"name": "ca pack",
+			"kind": "function",
+			"category": "Files",
+			"source": "GBP",
+			"syntax": [
+				"=CA PACK addr1, addr2, pal, mode"
+			],
+			"doc": [
+				"Create a compressed Crack Art image file from a STOS screen bank at address addr1 to address addr2. pal is the address of the image palette, usually addr1+32000. mode is the resolution from 0-2. Returns the length of the compressed picture.",
+				"",
+				"```stos",
+				"L=ca pack physic,start(10),physic+32000,0",
+				"```"
+			]
+		},
+		{
+			"name": "mirror",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "GBP",
+			"syntax": [
+				"MIRROR opt,addr1,sypos,addr2,dypos,num"
+			],
+			"doc": [
+				"Mirrors part of the screen vertically. opt is the mirror type from 1-3, where 1=normal, 2=half copy and 3=double copy. addr1=Source screen address. sypos=Starting y position to mirror from. addr2=Destination screen address. dypos=Destination y position to mirror 2. num=number of lines to mirror.",
+				"",
+				"```stos",
+				"mirror 1,physic,0,physic,100,32",
+				"```"
+			]
+		},
+		{
+			"name": "percent",
+			"kind": "keyword",
+			"category": "Maths",
+			"source": "GBP",
+			"syntax": [
+				"PERCENT(a,b)"
+			],
+			"doc": [
+				"Returns the ratio of value a to value b as a percentage. (UNDOCUMENTED)",
+				"",
+				"```stos",
+				"P=percent(X,Y)",
+				"```"
+			]
+		},
+		{
+			"name": "treble",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "GBP",
+			"syntax": [
+				"TREBLE num"
+			],
+			"doc": [
+				"Sets the amount of treble that is output from the STE sound. num=The treble value from 0-12.",
+				"",
+				"```stos",
+				"treble 4",
+				"```"
+			]
+		},
+		{
+			"name": "bass",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "GBP",
+			"syntax": [
+				"BASS num"
+			],
+			"doc": [
+				"Sets the amount of bass that is output from the STE sound. num=The bass value from 0-12.",
+				"",
+				"```stos",
+				"bass 3",
+				"```"
+			]
+		},
+		{
+			"name": "special key",
+			"kind": "function",
+			"category": "Keyboard",
+			"source": "GBP",
+			"syntax": [
+				"=SPECIAL KEY(i)"
+			],
+			"doc": [
+				"Returns a number where the individual bits represent the status of special keys on the ST. Bits are as follows: 0=R-shift, 1=L-shift 2=Ctrl, 3=Caps lock, 4=Alt, 5=R-Mouse(Clr/Home), 6=L-Mouse(Insert)",
+				"",
+				"```stos",
+				"print \"Current Status :\";special key(-1)",
+				"```"
+			]
+		},
+		{
+			"name": "foffset",
+			"kind": "function",
+			"category": "Memory Banks",
+			"source": "GBP",
+			"syntax": [
+				"=FOFFSET(n,addr)"
+			],
+			"doc": [
+				"Returns the offset of the file n compared with the start of the GBP file bank at addr.",
+				"",
+				"```stos",
+				"X=foffset(1,start(6))",
+				"```"
+			]
+		},
+		{
+			"name": "fstart",
+			"kind": "function",
+			"category": "Memory Banks",
+			"source": "GBP",
+			"syntax": [
+				"=FSTART(n,addr)"
+			],
+			"doc": [
+				"Returns the position in memory of file n located in the GBP filebank at address addr.",
+				"",
+				"```stos",
+				"X=fstart(1,start(6))",
+				"```"
+			]
+		},
+		{
+			"name": "flength",
+			"kind": "function",
+			"category": "Memory Banks",
+			"source": "GBP",
+			"syntax": [
+				"=FLENGTH(n,addr)"
+			],
+			"doc": [
+				"Returns the length of file n located in the GBP filebank at address addr.",
+				"",
+				"```stos",
+				"X=flength(1,start(6))",
+				"```"
+			]
+		},
+		{
+			"name": "hcopy",
+			"kind": "keyword",
+			"category": "Miscellaneous",
+			"source": "GBP",
+			"syntax": [
+				"HCOPY x"
+			],
+			"doc": [
+				"Turns the system hardcopy command (Alt & Help) on or off. Set x to 0 for off, 1 for on.",
+				"",
+				"```stos",
+				"hcopy 1",
+				"```"
+			]
+		},
+		{
+			"name": "bcls",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "GBP",
+			"syntax": [
+				"BCLS addr, scan"
+			],
+			"doc": [
+				"Erase a set amount of scanlines on the desired bitplane of a screen at address addr. add 2, 4 or 6 to addr for bitplane 2, 3 and 4, otherwise it's the first bitplane.",
+				"",
+				"```stos",
+				"bcls physic,10",
+				"```"
+			]
+		},
+		{
+			"name": "eplay",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "GBP",
+			"syntax": [
+				"EPLAY start, len, speed, mode, playmode"
+			],
+			"doc": [
+				"Play a sample using the STE hardware. start=Start address of sample. len=Sample length. speed=replay speed between 0-3. mode=0 for stereo, 1 for mono. playmode=0 to stop, 1 to play once, 3 to play looped.",
+				"",
+				"```stos",
+				"eplay star(10),6000,1,0,1",
+				"```"
+			]
+		},
+		{
+			"name": "eplace",
+			"kind": "function",
+			"category": "Sound",
+			"source": "GBP",
+			"syntax": [
+				"=EPLACE"
+			],
+			"doc": [
+				"Returns the memory address of the position in an STE sound sample currently being played in hardware.",
+				"",
+				"```stos",
+				"X=peek(eplace)",
+				"```"
+			]
+		},
+		{
+			"name": "estop",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "GBP",
+			"syntax": [
+				"ESTOP"
+			],
+			"doc": [
+				"Stops a sample being played in STE hardware.",
+				"",
+				"```stos",
+				"estop",
+				"```"
+			]
+		},
+		{
+			"name": "jar",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "GBP",
+			"syntax": [
+				"=JAR"
+			],
+			"doc": [
+				"Returns true is a cookie jar exists on the computer.",
+				"",
+				"```stos",
+				"X=jar",
+				"```"
+			]
+		},
+		{
+			"name": "cookie",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "GBP",
+			"syntax": [
+				"=COOKIE(str$)"
+			],
+			"doc": [
+				"Returns the value of the cookie given by string str$. Valid values for str$ are: _CPU, _VDO, _SND, _MCH, _SWI and _FRB.",
+				"",
+				"```stos",
+				"if jar then X=cookie(\"_CPU\")",
+				"```"
+			]
+		},
+		{
+			"name": "xpen",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "GBP",
+			"syntax": [
+				"=XPEN"
+			],
+			"doc": [
+				"Returns the x screen position of the STE light pen/gun.",
+				"",
+				"```stos",
+				"XP=xpen",
+				"```"
+			]
+		},
+		{
+			"name": "ypen",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "GBP",
+			"syntax": [
+				"=YPEN"
+			],
+			"doc": [
+				"Returns the y screen position of the STE light pen/gun.",
+				"",
+				"```stos",
+				"YP=ypen",
+				"```"
+			]
+		},
+		{
+			"name": "track load",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"TRACK LOAD file$, b"
+			],
+			"doc": [
+				"Loads file$ into the memory bank b. file$ must be an AMOS memory bank or a converted sound tracker module. The memory bank need not have been previously reserved.",
+				"",
+				"```stos",
+				"track load\"tune.abk\",1",
+				"```"
+			]
+		},
+		{
+			"name": "track play",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"TRACK PLAY n"
+			],
+			"doc": [
+				"Starts playing a music track in bank n. Pressing UNDO stops the music.",
+				"",
+				"```stos",
+				"track play 1",
+				"```"
+			]
+		},
+		{
+			"name": "track stop",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"TRACK STOP"
+			],
+			"doc": [
+				"Stops any music track currently being played.",
+				"",
+				"```stos",
+				"track stop",
+				"```"
+			]
+		},
+		{
+			"name": "track bank",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"TRACK BANK b"
+			],
+			"doc": [
+				"Changes the current track bank to the new bank number b.",
+				"",
+				"```stos",
+				"track bank 2",
+				"```"
+			]
+		},
+		{
+			"name": "track tempo",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"TRACK TEMPO t"
+			],
+			"doc": [
+				"Sets the tempo of the track being played. The value can range between 1(slow) and 100(fast).",
+				"",
+				"```stos",
+				"track tempo 50",
+				"```"
+			]
+		},
+		{
+			"name": "track volume",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"TRACK VOLUME v"
+			],
+			"doc": [
+				"Set the volume of the track being played. v can range from 0 to 63.",
+				"",
+				"```stos",
+				"track volume 32",
+				"```"
+			]
+		},
+		{
+			"name": "track scan",
+			"kind": "function",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"=TRACK SCAN"
+			],
+			"doc": [
+				"Returns the scancode of the last key pressed when music track is being played. This value is reset after it has been tested for.",
+				"",
+				"```stos",
+				"K=track scan",
+				"```"
+			]
+		},
+		{
+			"name": "track vu",
+			"kind": "function",
+			"category": "Sound",
+			"source": "STOS-Tracker",
+			"syntax": [
+				"=TRACK VU(c)"
+			],
+			"doc": [
+				"Returns the volume of channel c for the music track currently being played. c ranges from 1 to 4.",
+				"",
+				"```stos",
+				"VU=track vu(3)",
+				"```"
+			]
+		},
+		{
+			"name": "set stars",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Stars",
+			"syntax": [
+				"SET STARS n,t,sx,sy,ex,ey,sc,ec"
+			],
+			"doc": [
+				"Set up a moving star field. n is the number of stars. t is the type from 0 to 2 where 0=flat stars, 1=parallax stars, 2=zooming stars. sx,sy,ex, and ey are the corner coordinates on where the stars will be shown. sc and ec are the range of colours to use. In parallax mode, the lowest coloured stars will move slowest.",
+				"",
+				"```stos",
+				"set stars 50,1,0,0,319,192,1,3",
+				"```"
+			]
+		},
+		{
+			"name": "go stars",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Stars",
+			"syntax": [
+				"GO STARS x,y,screen"
+			],
+			"doc": [
+				"Moves stars defined with SET STARS by multiples of x and y along the x and y axis. Negative numbers move left and up, positive move right and down. screen is the screen to draw on, which should be a logical screen address.",
+				"",
+				"```stos",
+				"go stars 0,1,logic",
+				"```"
+			]
+		},
+		{
+			"name": "wipe stars",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "Stars",
+			"syntax": [
+				"WIPE STARS ON|OFF"
+			],
+			"doc": [
+				"When turned on, this command automatically erases the screen before the GO STARS command is run, which speeds up a program using star fields. Use OFF to turn this feature off.",
+				"",
+				"```stos",
+				"wipe stars on",
+				"```"
+			]
+		},
+		{
+			"name": "ste",
+			"kind": "function",
+			"category": "Miscellaneous",
+			"source": "STE",
+			"syntax": [
+				"=STE"
+			],
+			"doc": [
+				"Returns 1 if the machine is an STE or 0 if it isn't.",
+				"",
+				"```stos",
+				"X=ste",
+				"```"
+			]
+		},
+		{
+			"name": "lstick",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=LSTICK(j)"
+			],
+			"doc": [
+				"Returns the current status of the joystick's left position. x is -1 if the joystick is in the left position, 0 if not. j is the joystick number from 1-6.",
+				"",
+				"```stos",
+				"J=lstick(1)",
+				"```"
+			]
+		},
+		{
+			"name": "rstick",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=RSTICK(j)"
+			],
+			"doc": [
+				"Returns the current status of the joystick's right position. x is -1 if the joystick is in the right position, 0 if not. j is the joystick number from 1-6.",
+				"",
+				"```stos",
+				"J=rstick(1)",
+				"```"
+			]
+		},
+		{
+			"name": "ustick",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=USTICK(j)"
+			],
+			"doc": [
+				"Returns the current status of the joystick's up position. x is -1 if the joystick is in the up position, 0 if not. j is the joystick number from 1-6.",
+				"",
+				"```stos",
+				"J=ustick(1)",
+				"```"
+			]
+		},
+		{
+			"name": "dstick",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=DSTICK(j)"
+			],
+			"doc": [
+				"Returns the current status of the joystick's down position. x is -1 if the joystick is in the down position, 0 if not. j is the joystick number from 1-6.",
+				"",
+				"```stos",
+				"J=dstick(1)",
+				"```"
+			]
+		},
+		{
+			"name": "fstick",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=FSTICK(j)"
+			],
+			"doc": [
+				"Returns the current status of the joystick's fire button. x is -1 if the fire button is pressed, 0 if not. j is the joystick number from 1-6.",
+				"",
+				"```stos",
+				"J=fstick(1)",
+				"```"
+			]
+		},
+		{
+			"name": "sticks",
+			"kind": "keyword",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"STICKS ON|OFF"
+			],
+			"doc": [
+				"ON activates the interrupt routine for twin joysticks control on the ST and STE, it also disables the mouse. OFF disables the twin sticks and re-enables the mouse.",
+				"",
+				"```stos",
+				"sticks on",
+				"```"
+			]
+		},
+		{
+			"name": "stick1",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=STICK1"
+			],
+			"doc": [
+				"Returns the status of joystick 1. x is a number where bits 0-3 hold the directional status and bit 7 hols the fire button status.",
+				"",
+				"```stos",
+				"J=stick1",
+				"```"
+			]
+		},
+		{
+			"name": "stick2",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=STICK2"
+			],
+			"doc": [
+				"Returns the status of joystick 2. x is a number where bits 0-3 hold the directional status and bit 7 hols the fire button status",
+				"",
+				"```stos",
+				"J=stick2",
+				"```"
+			]
+		},
+		{
+			"name": "light x",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=LIGHT X"
+			],
+			"doc": [
+				"Returns the x co-ordinate of your gun or pen when the <fire> button is pressed and holds it until it's pressed again.",
+				"",
+				"```stos",
+				"LX=light x",
+				"```"
+			]
+		},
+		{
+			"name": "light y",
+			"kind": "function",
+			"category": "Mouse and joystick",
+			"source": "STE",
+			"syntax": [
+				"=LIGHT Y"
+			],
+			"doc": [
+				"Returns the y co-ordinate of your gun or pen when the <fire> button is pressed and holds it until it's pressed again.",
+				"",
+				"```stos",
+				"LY=light y",
+				"```"
+			]
+		},
+		{
+			"name": "e palette",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STE",
+			"syntax": [
+				"E PALETTE $RGB,$RGB.."
+			],
+			"doc": [
+				"Allows you to set the current palette for the STE using hex values, e.g. $fff would be white. You can set from 1 to all 16 colours.",
+				"",
+				"```stos",
+				"e palette $234,$345,$456",
+				"```"
+			]
+		},
+		{
+			"name": "e colour",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "STE",
+			"syntax": [
+				"E COLOUR colour, $RGB"
+			],
+			"doc": [
+				"Allows you to set the colour of single STE palette index using hex values, e.g. $fff would be white.",
+				"",
+				"```stos",
+				"e colour colour, $356",
+				"```"
+			]
+		},
+		{
+			"name": "e color",
+			"kind": "function",
+			"category": "Graphics",
+			"source": "STE",
+			"syntax": [
+				"=E COLOR(colour)"
+			],
+			"doc": [
+				"Returns the RGB value of the STE colour number, 0 to 15.",
+				"",
+				"```stos",
+				"X=e color(6)",
+				"```"
+			]
+		},
+		{
+			"name": "dac convert",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC CONVERT saddr, eaddr"
+			],
+			"doc": [
+				"Converts Maestro sample data to STE DAC sample data. saddr is the start address and eaddr is the end address of the Maestro sample data.",
+				"",
+				"```stos",
+				"dac convert start(6), start(6)+8000",
+				"```"
+			]
+		},
+		{
+			"name": "dac speed",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC SPEED s"
+			],
+			"doc": [
+				"Sets the speed of STE sample replay. s is the speed value, where 0=6Khz, 1=12.5Khz, 2=25Khz and 4 is a pretty amazing 50Khz.",
+				"",
+				"```stos",
+				"dac speed 1",
+				"```"
+			]
+		},
+		{
+			"name": "dac raw",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC RAW sadr, eaddr"
+			],
+			"doc": [
+				"Plays a raw sample from address sadr to eaddr.",
+				"",
+				"```stos",
+				"dac raw start(6), start(6)+8000",
+				"```"
+			]
+		},
+		{
+			"name": "dac mono",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC MONO"
+			],
+			"doc": [
+				"Sets the STE sample player to mono mode.",
+				"",
+				"```stos",
+				"dac mono",
+				"```"
+			]
+		},
+		{
+			"name": "dac stereo",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC STEREO"
+			],
+			"doc": [
+				"Sets the STE sample player to stereo mode.",
+				"",
+				"```stos",
+				"dac stereo",
+				"```"
+			]
+		},
+		{
+			"name": "dac loop",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC LOOP ON|OFF"
+			],
+			"doc": [
+				"Enables or disables looping mode for STE samples.",
+				"",
+				"```stos",
+				"dac loop on",
+				"```"
+			]
+		},
+		{
+			"name": "dac m volume",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC M VOLUME vol"
+			],
+			"doc": [
+				"Sets the master volume for STE samples. vol is from 0-12",
+				"",
+				"```stos",
+				"dac m volume 10",
+				"```"
+			]
+		},
+		{
+			"name": "dac l volume",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC L VOLUME vol"
+			],
+			"doc": [
+				"Sets the left volume for STE samples. vol is from 0-12",
+				"",
+				"```stos",
+				"dac l volume 8",
+				"```"
+			]
+		},
+		{
+			"name": "dac r volume",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC R VOLUME vol"
+			],
+			"doc": [
+				"Sets the right volume for STE samples. vol is from 0-12",
+				"",
+				"```stos",
+				"dac r volume 7",
+				"```"
+			]
+		},
+		{
+			"name": "dac treble",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC TREBLE vol"
+			],
+			"doc": [
+				"Sets the treble volume for STE samples. vol is from 0-12",
+				"",
+				"```stos",
+				"dac treble 6",
+				"```"
+			]
+		},
+		{
+			"name": "dac bass",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC BASS vol"
+			],
+			"doc": [
+				"Sets the bass volume for STE samples. vol is from 0-12",
+				"",
+				"```stos",
+				"dac bass 9",
+				"```"
+			]
+		},
+		{
+			"name": "dac mix",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC MIX ON|OFF"
+			],
+			"doc": [
+				"Enables or disables mixing both the PSG sound chip and the STE's DAC sound.",
+				"",
+				"```stos",
+				"dac mix on",
+				"```"
+			]
+		},
+		{
+			"name": "dac stop",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "STE",
+			"syntax": [
+				"DAC STOP"
+			],
+			"doc": [
+				"Stops the STE's DAC sound.",
+				"",
+				"```stos",
+				"dac stop",
+				"```"
+			]
+		},
+		{
+			"name": "hard screen size",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "STE",
+			"syntax": [
+				"HARD SCREEN SIZE w,h,mode"
+			],
+			"doc": [
+				"Sets the screens logical size. w=width of screen and h=height of screen ready for scrolling.",
+				"",
+				"```stos",
+				"hard screen size 320,200,0",
+				"```"
+			]
+		},
+		{
+			"name": "hard screen offset",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "STE",
+			"syntax": [
+				"HARD SCREEN OFFSET x,y"
+			],
+			"doc": [
+				"Set the starting coordinates for STE hardware scrolling.",
+				"",
+				"```stos",
+				"hard screen offset 16,16",
+				"```"
+			]
+		},
+		{
+			"name": "hard physic",
+			"kind": "function",
+			"category": "Screen",
+			"source": "STE",
+			"syntax": [
+				"=HARD PHYSIC(scr)"
+			],
+			"doc": [
+				"Set the screen address for STE hardware scrolling.",
+				"",
+				"```stos",
+				"P=hard physic(logic)",
+				"```"
+			]
+		},
+		{
+			"name": "hard inter",
+			"kind": "keyword",
+			"category": "Screen",
+			"source": "STE",
+			"syntax": [
+				"HARD INTER ON|OFF"
+			],
+			"doc": [
+				"Turn hardware scrolling on or off once you've set-up the hardware scrolling commands.",
+				"",
+				"```stos",
+				"hard inter on",
+				"```"
+			]
+		},
+		{
+			"name": "midi on",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "MIDI",
+			"syntax": [
+				"MIDI ON buffstart,buffend,start,filter,end"
+			],
+			"doc": [
+				"Starts the midi routine. bufstart = start address of a bank you will be using as your MIDI buffer (about 256 bytes), buffend=end address of this bank, start=Starts accepting data once it receives this code or immediately if set to 0, filter=If not set to 0, filters out any occurrences of this code. end=ends the MIDI routine upon receiving this code.",
+				"",
+				"```stos",
+				"midi on start(6),start(6)+6000,0,0,0",
+				"```"
+			]
+		},
+		{
+			"name": "midi in",
+			"kind": "function",
+			"category": "Files",
+			"source": "MIDI",
+			"syntax": [
+				"=MIDI IN"
+			],
+			"doc": [
+				"Pulls the next byte of data from the buffer. If it is -1 then there is no data available.",
+				"",
+				"```stos",
+				"M=midi in",
+				"```"
+			]
+		},
+		{
+			"name": "midi out",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "MIDI",
+			"syntax": [
+				"MIDI OUT n"
+			],
+			"doc": [
+				"Allows you to send 1 byte of data to the MIDI OUT port.",
+				"",
+				"```stos",
+				"midi out n",
+				"```"
+			]
+		},
+		{
+			"name": "midi off",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "MIDI",
+			"syntax": [
+				"MIDI OFF"
+			],
+			"doc": [
+				"Switches off the MIDI interrupt.",
+				"",
+				"```stos",
+				"midi off",
+				"```"
+			]
+		},
+		{
+			"name": "view cyber",
+			"kind": "keyword",
+			"category": "Graphics",
+			"source": "Cyber",
+			"syntax": [
+				"VIEW CYBER start(bank1),loop,start(bank2)"
+			],
+			"doc": [
+				"View a Cyber Paint sequence. bank1 is the memory bank holding the SEQuence data, loop is a flag, 0=no loop and 1=loop until the spacebar is pressed and bank2 is a 65k memory bank which must be empty.",
+				"",
+				"```stos",
+				"view cyber start(6),loop,start(10)",
+				"```"
+			]
+		},
+		{
+			"name": "qsound type",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Quartet",
+			"syntax": [
+				"QSOUND TYPE x"
+			],
+			"doc": [
+				"Set the sound output method for Quartet music. Set x to 4 for STE DMA, 3 for playback cart, 2 for 15 bit cart, 1 for 8 bit cart and 0 for standard ST Yamaha sound chip.",
+				"",
+				"```stos",
+				"qsound type 4",
+				"```"
+			]
+		},
+		{
+			"name": "qplay",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Quartet",
+			"syntax": [
+				"QPLAY addr1, addr2"
+			],
+			"doc": [
+				"Play a Quartet music track. addr1 is the memory address of the 4V music file. addr2 is the memory address of the SET sample file.",
+				"",
+				"```stos",
+				"qplay start(10),start(11)",
+				"```"
+			]
+		},
+		{
+			"name": "qstop",
+			"kind": "keyword",
+			"category": "Sound",
+			"source": "Quartet",
+			"syntax": [
+				"QSTOP"
+			],
+			"doc": [
+				"Stop playing a Quartet music track.",
+				"",
+				"```stos",
+				"qstop",
+				"```"
+			]
+		},
+		{
+			"name": "squash",
+			"kind": "function",
+			"category": "Files",
+			"source": "Squasher",
+			"syntax": [
+				"=SQUASH(start, end)"
+			],
+			"doc": [
+				"Compress memory from address start to end over itself.",
+				"",
+				"```stos",
+				"S=squash(BNK,length(BNK))",
+				"```"
+			]
+		},
+		{
+			"name": "unsquash",
+			"kind": "keyword",
+			"category": "Files",
+			"source": "Squasher",
+			"syntax": [
+				"UNSQUASH source,dest"
+			],
+			"doc": [
+				"Decompress compressed memory from address start to end over itself",
+				"",
+				"```stos",
+				"unsquash 8,LF",
+				"```"
+			]
 		}
 	]
 }

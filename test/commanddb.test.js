@@ -112,9 +112,9 @@ test('real database: no name is listed twice with the same kind', () => {
     assert.deepEqual(twice, []);
 });
 
-test('real database: every entry has syntax, help and a manual page', () => {
+test('real database: every entry has syntax and help; STOS entries also a manual page', () => {
     const incomplete = REAL_COMMANDS
-        .filter(c => !(c.syntax?.length && c.doc?.length && c.manual && c.source === 'STOS'))
+        .filter(c => !(c.syntax?.length && c.doc?.length && (c.source !== 'STOS' || c.manual)))
         .map(c => c.name);
     assert.deepEqual(incomplete, []);
     // names are lower case, as the hover lookup and completion expect
@@ -131,4 +131,23 @@ test('real database: hover finds two-word names and skips symbols', () => {
     assert.equal(at('A=B+C', '+'), undefined);
     // "colour" is both an instruction and a function: hover shows both
     assert.equal(finder.at('colour 1,$700', 0).entries.length, 2);
+});
+
+test('activeCommands: STOS always on, extensions only when listed (case ignored, shared names work)', () => {
+    const cmds = [
+        { name: 'sprite', kind: 'keyword', category: 'Sprites', source: 'STOS' },
+        { name: 'spot', kind: 'keyword', category: 'Graphics', source: 'Missing Link' },
+        { name: 'ndrv', kind: 'function', category: 'Disc', source: 'Extra / Misty' },
+    ];
+    const names = ext => db.activeCommands(cmds, ext).map(c => c.name);
+    assert.deepEqual(names([]), ['sprite']);
+    assert.deepEqual(names(['missing link']), ['sprite', 'spot']);
+    assert.deepEqual(names(['Misty']), ['sprite', 'ndrv']);
+    assert.deepEqual(db.extensionNames(cmds), ['Extra', 'Missing Link', 'Misty']);
+});
+
+test('real database: the pick list of the extensions setting in package.json has every extension', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+    const list = pkg.contributes.configuration.properties['stosStudio.extensions'].items.enum;
+    assert.deepEqual([...list].sort(), db.extensionNames(REAL_COMMANDS).sort());
 });

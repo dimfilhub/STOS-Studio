@@ -6,7 +6,8 @@
 | STOS The Game Creator User Guide (Mandarin/Jawx 1988) | 289 scanned pages, no text layer. The main source for the help texts. Scans are available e.g. from atarimania.com and exxosforum.co.uk (`atari/STOSFLOPPY/STOSDPLANG/STOS_User_Guide.pdf`). |
 | STOS Basic reference card | 4 pages with every command's syntax (e.g. from retrogamecoders.com). Its own text layer is garbled; use OCR. The scan looks incomplete: no sprite or screen commands, graphics stop after `INK`. |
 | OCR text of both | One `page-NNN.txt` per PDF page (PDF page numbers, not the printed ones; printed = PDF - 6). Made with the tools below; OCR can contain errors, so check the PDF page when something looks wrong. |
-| GBP extension manual | https://stoscoders.com/?p=1880, for the GBP extension commands, if they are ever added. |
+| GBP extension manual | https://stoscoders.com/?p=1880, for the GBP extension commands. |
+| Stephen Earl's extension command data | 339 commands of 15 STOS extensions (from his STOS Buddy program), used with his permission. Merged into `data/stos-commands.json`; their `source` is the extension. Not reviewed here and no manual pages: expected to be right per his work. |
 
 ## Tools
 - `scripts/ocr.swift`: OCR of a PDF with Apple's Vision framework (macOS, nothing to install). About a minute

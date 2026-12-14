@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+- 339 more commands from 15 popular STOS extensions (Missing Link, Extra, Control, STOS3D, GBP, STE, Misty, Maestro and more), with syntax and help, from Stephen Earl's STOS Buddy data. They were not reviewed by the author of STOS Studio but are expected to be right; corrections are welcome.
+- New setting `stosStudio.extensions`: pick the extensions you use. Completion, hover and the checks only know the commands of the ones you pick (none by default). Syntax highlighting always colours all of them.
+
 ## 0.2.3
 - A "Sponsor" link to Ko-fi on the extension page.
 - Sprite hints (needs the Toolkit): hover the image number in `sprite n,x,y,p` to see that sprite (an expression such as `11+int(ft/4) mod 2` shows the sprite it starts at, 11), and typing the fourth value suggests the sprites of the bank the program loads.

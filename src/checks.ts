@@ -4,13 +4,14 @@
  */
 import * as vscode from 'vscode';
 import * as fs from 'fs';
-import { loadCommands, statementWords, StosCommand } from './commanddb';
+import { loadCommands, statementWords, activeCommands, StosCommand } from './commanddb';
 import { ConvertOptions } from './converter';
 import { buildParamRules, ParamRule } from './paramcheck';
 
 let databaseFile: string | undefined;
 let commands: StosCommand[] | undefined;
 let rules: ParamRule[] | undefined;
+let rulesFor = '';   // the extensions list the cached rules were built for
 
 /** Tell this module where the command database is (called once when the extension starts). */
 export function registerChecks(context: vscode.ExtensionContext): void {
@@ -31,8 +32,14 @@ export function convertOptionsFor(folder: vscode.WorkspaceFolder): ConvertOption
     if (databaseFile && (unknown || counts)) {
         try {
             commands ??= loadCommands(databaseFile);
-            if (unknown) { options.knownCommands = statementWords(commands, section.get<string[]>('knownCommands') ?? []); }
-            if (counts) { options.paramRules = rules ??= buildParamRules(commands); }
+            // only the commands of the extensions the user switched on count as known
+            const extensions = section.get<string[]>('extensions') ?? [];
+            const active = activeCommands(commands, extensions);
+            if (unknown) { options.knownCommands = statementWords(active, section.get<string[]>('knownCommands') ?? []); }
+            if (counts) {
+                if (rulesFor !== JSON.stringify(extensions)) { rules = undefined; rulesFor = JSON.stringify(extensions); }
+                options.paramRules = rules ??= buildParamRules(active);
+            }
         } catch { /* no database: no check */ }
     }
     return options;

@@ -14,3 +14,4 @@ node_modules/**
 samples/**
 images/screenshot.png
 .github/**
+*.csv

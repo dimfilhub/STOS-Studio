@@ -19,7 +19,8 @@ folder in VS Code and press Run.
 [![MYTH INVADERS running in Hatari](https://raw.githubusercontent.com/dimfilhub/MythInvaders/main/docs/img/gameplay.png)](https://github.com/dimfilhub/MythInvaders)
 
 ## Install
-Download the latest `.vsix` from the [Releases page](https://github.com/dimfilhub/STOS-Studio/releases), then run
+**VS Code:** install from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=dimfilhub.stos-studio)
+(search "STOS Studio" in the Extensions view). Or download the latest `.vsix` from the [Releases page](https://github.com/dimfilhub/STOS-Studio/releases), then run
 `code --install-extension stos-studio-<version>.vsix`, or in VS Code: Extensions -> ... -> Install from VSIX.
 It is also on [Open VSX](https://open-vsx.org) for VSCodium and similar editors.
 
@@ -45,8 +46,8 @@ If you already installed the `.vsix`, uninstall it and install again from Open V
 - **Loop check:** a `for` without `next`, a `while` without `wend`, a `repeat` without `until` (or a closer with no
   opener, or loops that cross) get a yellow warning squiggle and a line in Build's output; Build still works.
 - **Unknown commands:** a statement starting with a word STOS does not have (a typo like `scren copy`) gets a yellow
-  warning with a suggestion. Commands of an extension that Studio does not know can be listed in
-  `stosStudio.knownCommands`; `stosStudio.checkUnknownCommands` turns the check off.
+  warning with a suggestion. Commands of the STOS extensions you list in `stosStudio.extensions` are known too;
+  other words can be listed in `stosStudio.knownCommands`; `stosStudio.checkUnknownCommands` turns the check off.
 - **Parameter counts:** `sprite 1,100` gets a yellow warning saying SPRITE takes four values. Only commands with a
   plain syntax line are checked; `stosStudio.checkParameterCounts` turns it off.
 - **Red squiggles:** the same mistakes are underlined in the editor and listed in the Problems panel, refreshed
@@ -68,7 +69,7 @@ If you already installed the `.vsix`, uninstall it and install again from Open V
 
 ## Getting started
 1. Install the `.vsix` file: in VS Code open the Extensions view, click the `...` menu at the top and choose
-   *Install from VSIX...* (or run `code --install-extension stos-studio-0.2.3.vsix`). Uninstall any other STOS
+   *Install from VSIX...* (or run `code --install-extension stos-studio-0.3.0.vsix`). Uninstall any other STOS
    extension first: both would claim `.stos` files.
 2. Command palette (Shift+Cmd+P), **STOS Studio: Select Hatari...** (on macOS pick `Hatari.app`), then
    **Select TOS image...** and **Select STOS folder...** (the folder with `BASIC208.TOS`). These are saved once
@@ -135,6 +136,7 @@ project folder. Run, the graphics build and the sprite editor start external pro
 | `stosStudio.buildToolkitGraphics` | `true` | build the Toolkit graphics before Run (needs a Toolkit folder and `stos-toolkit.json`) |
 | `stosStudio.checkUnknownCommands` | `true` | warn about statements that start with an unknown word |
 | `stosStudio.checkParameterCounts` | `true` | warn about too few or too many values for commands with a plain syntax line |
+| `stosStudio.extensions` | empty | the STOS extensions you use (pick from the list: Misty, Missing Link, STOS3D, ...); completion, hover and the checks then know their commands. Highlighting always colours them |
 | `stosStudio.knownCommands` | empty | extra command words (for example from an extension) that are not reported as unknown |
 | `stosStudio.stosFolder` | empty | your STOS folder, copied onto a project's drive once (a drive that already has STOS is left alone); STOS is not bundled |
 
@@ -144,6 +146,8 @@ project folder. Run, the graphics build and the sprite editor start external pro
   writing source without line numbers and using `@labels`, `#include` and `#lineinc`. STOS Studio is an
   independent implementation written from scratch: it contains no code, text or other files from his extension.
   It is not affiliated with or endorsed by him.
+- **Stephen Earl** added the commands of 15 popular STOS extensions (from his STOS Buddy program) and allowed their
+  use here. They were not reviewed by the author of STOS Studio but are expected to be right.
 - **STOS BASIC** and **STOS: The Game Creator** were created by François Lionet and Constantin Sotiropoulos
   (Mandarin Software / Jawx, 1988). The help texts in this extension are written from the STOS User Guide and
   reference card in the author's own words.

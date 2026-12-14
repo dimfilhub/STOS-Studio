@@ -1,5 +1,5 @@
 # Runs when a tag like v0.1.0 is pushed: tests, builds the .vsix, creates a GitHub Release
-# and publishes the same file to Open VSX (only if the OVSX_PAT secret exists).
+# publishes the same file to Open VSX (only if the OVSX_PAT secret exists) and to the VS Code Marketplace.
 name: Release
 
 on:
@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write   # needed to create the release
+  id-token: write   # lets the job prove its identity to the VS Code Marketplace (Trusted Publishing)
 
 jobs:
   release:
@@ -29,3 +30,6 @@ jobs:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         if: env.OVSX_PAT != ''
         run: npx --yes ovsx publish ./*.vsix -p "$OVSX_PAT"
+      # No token: the Marketplace trusts this repo and workflow (policy in the publisher portal).
+      - name: Publish to VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --packagePath ./*.vsix --oidc

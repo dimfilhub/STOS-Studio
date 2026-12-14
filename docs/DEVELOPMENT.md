@@ -10,11 +10,10 @@ npm run grammar     # after changing data/stos-commands.json (a test checks it w
 npm run package     # creates stos-studio-<version>.vsix
 npm run manual      # builds the user manual PDF from docs/manual/manual.html (needs Google Chrome);
                     # default output: STOS Studio Manual.pdf on the Desktop, or: node scripts/build-manual.js out.pdf
-code --install-extension stos-studio-0.2.3.vsix --force
+code --install-extension stos-studio-0.3.0.vsix --force
 ```
 Install only one STOS extension at a time: two extensions that both handle `.stos` files get in each other's way.
-Design and phases are in `docs/PLAN.md`, progress and open points in `TODO.md`, the steps for the Marketplace in
-`docs/PUBLISHING.md`.
+Design and phases are in `docs/PLAN.md`, progress and open points in `TODO.md`.
 
 ## Layout
 | Path | Contents |
@@ -31,7 +30,12 @@ Design and phases are in `docs/PLAN.md`, progress and open points in `TODO.md`, 
 | `docs/` | `PLAN.md` (phases, rules), `commands.md` (database), `converter.md` (converter spec), `SOURCES.md` |
 
 ## Releasing
-Released as a `.vsix` on GitHub Releases and on Open VSX (not the Microsoft Marketplace).
+Released as a `.vsix` on GitHub Releases, on Open VSX and on the VS Code Marketplace.
+
+VS Code Marketplace: the tag workflow publishes with `vsce publish --oidc` (Trusted Publishing: policy `Release workflow` in the
+publisher portal, tab Trusted Publishing; no token). Manual fallback: upload the `.vsix` at https://marketplace.visualstudio.com/manage
+(publisher `dimfilhub` -> `...` menu of the extension -> Update). The version must be higher than the published one.
+The first upload (0.2.3) was manual and needed no Azure DevOps organization. The workflow path is untried until the next tag.
 
 One-time setup for Open VSX:
 1. Sign in at https://open-vsx.org with GitHub and accept the publisher agreement.
@@ -42,6 +46,13 @@ One-time setup for Open VSX:
 For every release:
 1. Update `version` in `package.json` and the heading in `CHANGELOG.md`; run `npm test`; commit and push.
 2. `git tag v0.1.0 && git push origin v0.1.0`. The workflow builds, creates the GitHub Release and publishes to Open VSX.
+
+Open VSX shows "not a verified publisher" until the namespace ownership is claimed with an issue in the
+`EclipseFdn/open-vsx.org` repository; the extension works meanwhile. A new upload is scanned first, so it can take a few
+minutes to appear at https://open-vsx.org/extension/dimfilhub/stos-studio.
+
+Things to keep true: the README says the extension is unaffiliated and includes no STOS, Atari or TOS files; nothing from
+the STOS manual or Neil Halliday's extension is copied; Windows and Linux are untested, so say so until someone tries.
 
 Updates in VSCodium: an extension installed from a `.vsix` is never offered updates ("up to date"). Testers must install
 from Open VSX (uninstall the sideloaded copy first); after that new releases appear in the Extensions view on their own.

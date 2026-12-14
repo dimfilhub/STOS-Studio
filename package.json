@@ -2,7 +2,7 @@
 	"name": "stos-studio",
 	"displayName": "STOS Studio",
 	"description": "Write STOS BASIC (Atari ST) in VS Code: command help, labels and includes, build to a numbered .asc and run it in the Hatari emulator.",
-	"version": "0.2.3",
+	"version": "0.3.0",
 	"publisher": "dimfilhub",
 	"author": "Dimitris Filios",
 	"license": "MIT",
@@ -215,6 +215,13 @@
 		"configuration": {
 			"title": "STOS Studio",
 			"properties": {
+				"stosStudio.extensions": {
+					"type": "array",
+					"items": { "type": "string", "enum": ["Control", "Cyber", "Extra", "GBP", "Maestro", "MIDI", "Missing Link", "Misty", "Ninja Tracker", "Quartet", "Squasher", "Stars", "STE", "STOS-Tracker", "STOS3D"] },
+					"uniqueItems": true,
+					"default": [],
+					"markdownDescription": "STOS extensions you use, for example `Misty` or `Missing Link`. Completion, hover help and the checks only know the commands of the extensions listed here. Syntax colouring always shows all of them."
+				},
 				"stosStudio.sourceFile": {
 					"type": "string",
 					"default": "main.stos",

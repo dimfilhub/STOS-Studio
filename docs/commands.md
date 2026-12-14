@@ -12,6 +12,13 @@ command of the manual's own index (PDF pages 277-279), plus control-flow words (
 `as`), `pi`, `true`/`false` and the operators, and `sprite on` / `sprite off` (real STOS forms that the manual
 has no heading for; their manual page is that of `sprite`).
 
+**Extension commands:** 339 more entries (700 in all) come from Stephen Earl's STOS Buddy data, who added them
+from 15 popular STOS extensions and allowed their use here. Their `source` is the extension (`Missing Link`,
+`Misty`, ...; `Extra / Misty` for a command both have). They have no `manual` page and were **not reviewed by the
+author of STOS Studio**: they are expected to be right because Stephen checked them, and corrections are welcome.
+The setting `stosStudio.extensions` decides which extensions completion, hover and the checks know; the
+highlighting always colours all of them.
+
 ## One entry
 
 ```json

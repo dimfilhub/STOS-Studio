@@ -55,6 +55,23 @@ export function loadCommands(file: string): StosCommand[] {
 }
 
 /**
+ * The commands that are switched on: all STOS commands, plus those of the extensions the user listed
+ * (setting "stosStudio.extensions"). A command shared by two extensions has source "Extra / Misty";
+ * it is on if either is listed. Names are compared without regard to case.
+ */
+export function activeCommands(commands: StosCommand[], extensions: string[] = []): StosCommand[] {
+    const on = new Set(extensions.map(e => e.trim().toLowerCase()));
+    return commands.filter(c => c.source === 'STOS' || c.source.split(' / ').some(e => on.has(e.trim().toLowerCase())));
+}
+
+/** The names of all extensions in the database (for the setting's list), sorted. */
+export function extensionNames(commands: StosCommand[]): string[] {
+    const names = new Set<string>();
+    for (const c of commands) { if (c.source !== 'STOS') { c.source.split(' / ').forEach(e => names.add(e.trim())); } }
+    return [...names].sort((a, b) => a.localeCompare(b));
+}
+
+/**
  * The words a statement may start with: the first word of every command name (so "screen copy" allows
  * "screen"), THEN and ELSE, and the user's own extra commands (extension commands the database lacks).
  * Used by the unknown-command check.
