@@ -51,7 +51,7 @@
   <h1>STOS Studio</h1>
   <div class="sub">User manual</div>
   <div class="small">A Visual Studio Code extension for writing STOS BASIC programs for the Atari ST, building them
-  and running them in the Hatari emulator.<br><br>Version 0.1.1 &middot; November 2026</div>
+  and running them in the Hatari emulator.<br><br>Version 0.3.0 &middot; December 2026</div>
 </div>
 
 <section class="first toc">
@@ -90,8 +90,15 @@
       Any mistakes (unknown labels, missing files, characters the Atari does not have) are all listed at once.</li>
     <li><b>Red squiggles</b> underline those mistakes right in the editor, and list them in VS Code's Problems
       panel, as soon as you save.</li>
+    <li><b>Yellow warnings</b> catch typos in command names, commands with too few or too many values, and loops
+      that do not close (<code>for</code> without <code>next</code>).</li>
+    <li><b>Commands of 15 popular STOS extensions</b> (Misty, Missing Link, STOS3D, GBP, ...): switch on the ones
+      you use and they get help, completion and checks too.</li>
     <li><b>Run</b> builds, gets an emulated hard disk ready with your STOS and your program on it, and starts
       Hatari.</li>
+    <li><b>Optional: STOS-Toolkit.</b> If you also have the separate STOS-Toolkit (graphic tools), STOS Studio can
+      open its sprite editor and workbench, show a sprite when you hover its number in your code, and build your
+      graphics before every Run.</li>
   </ul>
   <p>STOS Studio was written from scratch, inspired by Neil Halliday's STOS: The Game Creator extension
   (stoscoders.com/visual-studio-code). It contains no code or text from it. See chapter 14 for the credits.</p>
@@ -105,6 +112,7 @@
     <tr><td>Hatari</td><td>emulates the Atari ST</td><td>on macOS: <code>Hatari.app</code>, anywhere on your disk</td></tr>
     <tr><td>A TOS ROM image</td><td>the Atari's operating system, for Hatari</td><td>a file such as <code>tos162uk.img</code>; see the table below</td></tr>
     <tr><td>Your copy of STOS</td><td>the BASIC itself</td><td>the folder that contains <code>BASIC208.TOS</code> (or <code>BASIC206.TOS</code>)</td></tr>
+    <tr><td>STOS-Toolkit (optional)</td><td>sprite editor, workbench, graphics build</td><td>a separate project written in Python; see chapter 9</td></tr>
   </table>
   <div class="note">None of these come with STOS Studio. You point the extension at your own copies once, and it
   remembers them for all projects.</div>
@@ -121,20 +129,24 @@
 
 <section>
   <h2>3. Installing</h2>
-  <p>STOS Studio comes as one file, <code>stos-studio-0.1.1.vsix</code>.</p>
-  <p>Download it from the <b>Releases</b> page of the project on GitHub
-    (<code>github.com/dimfilhub/STOS-Studio</code>). In VSCodium-style editors it is also on Open VSX.</p>
+  <p><b>From the Marketplace (easiest).</b> In VS Code open the Extensions view
+  (<kbd>Shift</kbd><kbd>Cmd</kbd><kbd>X</kbd>), search for <i>STOS Studio</i> and click <i>Install</i>. VS Code
+  then offers new versions by itself. In VSCodium and similar editors install it from <b>Open VSX</b> in the same
+  way.</p>
+  <p><b>From a file.</b> Every release is also a single file, <code>stos-studio-0.3.0.vsix</code>, on the Releases
+  page of the project (<code>github.com/dimfilhub/STOS-Studio</code>). Use this if you cannot reach the
+  Marketplace. An extension installed from a file is never offered updates, so you install each new version by
+  hand.</p>
   <ol>
     <li><b>Remove any other STOS extension first.</b> Two extensions that both handle <code>.stos</code> files get
-      in each other's way. In VS Code open the Extensions view (<kbd>Shift</kbd><kbd>Cmd</kbd><kbd>X</kbd>), find
-      the other STOS extension and choose <i>Uninstall</i>.</li>
-    <li>In the Extensions view, click the <b>&middot;&middot;&middot;</b> menu at the top and choose
-      <i>Install from VSIX...</i>, then pick <code>stos-studio-0.1.1.vsix</code>.<br>
-      Or, in a terminal: <code>code --install-extension stos-studio-0.1.1.vsix --force</code></li>
+      in each other's way. In the Extensions view find the other STOS extension and choose <i>Uninstall</i>.</li>
+    <li>Install: from the Marketplace as above, or from the file: in the Extensions view click the
+      <b>&middot;&middot;&middot;</b> menu at the top and choose <i>Install from VSIX...</i>, then pick
+      <code>stos-studio-0.3.0.vsix</code>. Or, in a terminal:
+      <code>code --install-extension stos-studio-0.3.0.vsix --force</code></li>
     <li>Reload any VS Code windows that were open: Command Palette (<kbd>Shift</kbd><kbd>Cmd</kbd><kbd>P</kbd>),
       <i>Developer: Reload Window</i>.</li>
   </ol>
-  <p>To update later, install the new <code>.vsix</code> the same way; your settings stay.</p>
   <div class="tip">On Windows and Linux use <kbd>Ctrl</kbd> where this manual says <kbd>Cmd</kbd>.</div>
 </section>
 
@@ -172,7 +184,10 @@
     <tr><th>File</th><th>What it is</th></tr>
     <tr><td><code>main.stos</code></td><td>your program: a small "Hello" to start from</td></tr>
     <tr><td><code>.vscode/settings.json</code></td><td>the project's settings (main file, output file, emulated drive)</td></tr>
-    <tr><td><code>.gitignore</code></td><td>tells git to skip the built files and the emulated drive</td></tr>
+    <tr><td><code>.gitignore</code></td><td>tells git to skip the built files, the emulated drive and the Toolkit's build memory</td></tr>
+    <tr><td><code>art/</code></td><td>an empty folder for your source pictures (used by the optional STOS-Toolkit)</td></tr>
+    <tr><td><code>assets/</code></td><td>an empty folder for finished sprite banks, screens and data; copied onto the emulated disk on every Run</td></tr>
+    <tr><td><code>stos-toolkit.json</code></td><td>an empty list for the optional STOS-Toolkit: which pictures become which banks</td></tr>
   </table>
   <p>After the first Build and Run two more folders appear: <code>stos/</code> with the built
   <code>main.asc</code>, and <code>hatari/hd/</code>, the emulated hard disk (drive C: for the Atari).</p>
@@ -271,6 +286,17 @@ mode 0 : cls
   <p>Two-word commands work too (<code>move x</code>, <code>reserve as screen</code>), and the longest one wins:
   over <code>default physic</code> you get help for that, not for <code>default</code>. Nothing pops up inside
   strings or labels.</p>
+  <h3>Commands of STOS extensions</h3>
+  <p>Many STOS programs use commands that come from extensions (Misty, Missing Link, STOS3D, GBP, STE, Maestro,
+  Control and others). STOS Studio knows 339 of them, with syntax and help, from Stephen Earl's STOS Buddy data. They
+  are <b>off by default</b>, so that a plain STOS program does not get hundreds of suggestions it cannot use. To
+  switch some on, open Settings (<kbd>Cmd</kbd><kbd>,</kbd>), find <i>STOS Studio: Extensions</i> and pick the
+  extensions you use from the list. Completion, hover help and the warnings in chapter 8 then know their commands.</p>
+  <p>The 15 extensions in the list are: Control, Cyber, Extra, GBP, Maestro, MIDI, Missing Link, Misty, Ninja Tracker,
+  Quartet, Squasher, Stars, STE, STOS-Tracker and STOS3D. Colours always show all of them, because the colour rules
+  are fixed.</p>
+  <div class="note">These commands were not reviewed by the author of STOS Studio but are expected to be right.
+  Corrections are welcome.</div>
   <h3>Colours</h3>
   <p>Commands, functions, control words (<code>if</code>, <code>goto</code>, <code>for</code>...), strings,
   numbers (<code>$7F0</code>, <code>%1010</code>, <code>3.5</code>), comments, <code>@labels</code> and
@@ -310,6 +336,22 @@ mode 0 : cls
     <li>The check reads the files as saved on disk, so a mistake you have just typed shows up only after you
       save.</li>
   </ul>
+
+  <h3>Yellow warnings</h3>
+  <p>Some problems do not stop Build, but STOS would complain or behave oddly. These get a <b>yellow</b> wavy
+  underline and a line in the Problems panel. Build and Run still work.</p>
+  <table>
+    <tr><th>Warning</th><th>Example and what to do</th></tr>
+    <tr><td>unknown command "scren"; did you mean "screen"?</td><td>A statement starts with a word that is not a STOS
+      command. Fix the typo. If STOS has the command (for example from an extension) pick the extension in
+      <code>stosStudio.extensions</code>, or list the word in <code>stosStudio.knownCommands</code>.</td></tr>
+    <tr><td>SPRITE takes 4 values, found 2</td><td><code>sprite 1,100</code>: a command got too few or too many
+      values. The message shows the syntax. Only commands with a plain syntax line are checked.</td></tr>
+    <tr><td>for without next (also while / wend, repeat / until)</td><td>A loop is opened and never closed, or a closer has
+      no opener, or loops cross each other. Loops must be nested.</td></tr>
+  </table>
+  <p>Switch the first two off with <code>stosStudio.checkUnknownCommands</code> and
+  <code>stosStudio.checkParameterCounts</code> (chapter 10).</p>
 
   <h3>Building</h3>
   <p>Build turns the project's main file (<code>main.stos</code>) into <code>stos/main.asc</code>.</p>
@@ -361,18 +403,32 @@ run</pre>
     <li>The Atari has short file names (8 letters, a dot, 3 letters). Longer names are copied but Run warns you.</li>
     <li>Use another folder with <code>stosStudio.assetsFolder</code>; an empty setting copies nothing.</li>
   </ul>
-  <h3>Optional: the sprite editor from STOS-Toolkit</h3>
-  <p>STOS-Toolkit is a separate project with graphic tools written in Python. If you have it, run
-  <b>STOS Studio: Select Toolkit folder...</b> once and pick its folder (the one with <code>pyproject.toml</code>
-  and <code>.venv</code>). Two things then appear:</p>
-  <ul>
-    <li><b>Right-click a <code>.mbk</code> or <code>.spr</code> file</b> in the Explorer, then
-      <i>Open sprite editor (STOS-Toolkit)</i>.</li>
-    <li>The same command in the Command Palette: it opens the sprite bank that is open in VS Code, or a new bank.</li>
-  </ul>
-  <p>The editor opens in its own window. Save the bank into your <code>assets</code> folder and the next Run
-  copies it onto the emulated disk. Without a Toolkit folder these commands stay hidden and everything else works
-  as before.</p>
+  <h3>Optional: STOS-Toolkit</h3>
+  <p>STOS-Toolkit is a separate project with graphic tools written in Python (sprite editor, workbench, picture
+  converters). If you have it, run <b>STOS Studio: Select Toolkit folder...</b> once and pick its folder (the one with
+  <code>pyproject.toml</code> and <code>.venv</code>). These things then appear; without a Toolkit folder they stay
+  hidden and everything else works as before.</p>
+  <table>
+    <tr><th>What</th><th>How</th></tr>
+    <tr><td><b>Sprite editor</b></td><td>Right-click a <code>.mbk</code> or <code>.spr</code> file in the Explorer, then
+      <i>Open sprite editor (STOS-Toolkit)</i>. From the Command Palette it opens the bank that is open in VS Code,
+      or a new bank. It opens in its own window; save the bank into <code>assets</code> and the next Run copies it.</td></tr>
+    <tr><td><b>Open the bank a line loads</b></td><td>Right-click a line such as <code>load "BALLS.MBK",1</code> in a
+      <code>.stos</code> file and choose <i>Open sprite bank on this line (STOS-Toolkit)</i>.</td></tr>
+    <tr><td><b>Sprite hints</b></td><td>Hover the image number in <code>sprite n,x,y,p</code> to see that sprite
+      (for an expression such as <code>11+int(ft/4) mod 2</code> you see sprite 11, where it starts). When you type the
+      fourth value you are offered the sprites of the first bank the program loads.</td></tr>
+    <tr><td><b>Workbench</b></td><td><i>Open workbench (STOS-Toolkit)</i> in the Command Palette opens the Toolkit's
+      workbench on your project; right-click a picture or bank in the Explorer to open that file. If the project is not a
+      Toolkit project yet, the workbench asks before it creates anything.</td></tr>
+    <tr><td><b>Graphics before Run</b></td><td>If the project has a <code>stos-toolkit.json</code> (a new STOS project
+      starts with an empty one), Run first lets the Toolkit build what is missing or out of date into
+      <code>assets</code>, then copies <code>assets</code> as usual. Its output appears in the Run terminal. If the
+      build fails, or refuses to overwrite a file you edited by hand, you are asked whether to run with the existing
+      assets; the default is to cancel. Switch off with <code>stosStudio.buildToolkitGraphics</code>.</td></tr>
+    <tr><td><b>Build graphics / Show graphics status</b></td><td>Command Palette: run only the graphics build, or list
+      which items are built and which are out of date, without building.</td></tr>
+  </table>
   <div class="note">The emulated machine is set by three settings: <code>stosStudio.machine</code> (default STE),
   <code>stosStudio.memory</code> (default 1 MB) and <code>stosStudio.resolution</code> (default low resolution,
   320 &times; 200 in 16 colours). See chapter 10.</div>
@@ -385,7 +441,7 @@ run</pre>
   <div class="note"><b>Safety:</b> the settings that name programs and folders on your computer
   (<code>hatariPath</code>, <code>tosImage</code>, <code>stosFolder</code>, <code>toolkitFolder</code>) can only be
   set in your own user settings, never by a project you download. <code>outputFile</code> and
-  <code>hardDrive</code> must stay inside the project folder. Run and the sprite editor start external programs,
+  <code>hardDrive</code> must stay inside the project folder. Run, the graphics build and the sprite editor start external programs,
   so they are disabled until you trust the workspace (VS Code asks when you open a new folder).</div>
   <table>
     <tr><th>Setting</th><th>Default</th><th>Meaning</th></tr>
@@ -399,6 +455,17 @@ run</pre>
       copied onto the emulated drive on every Run (chapter 9). Empty means copy nothing.</td></tr>
     <tr><td><code>stosStudio.toolkitFolder</code></td><td>empty</td><td>Optional: your STOS-Toolkit folder. Set with
       <i>Select Toolkit folder...</i></td></tr>
+    <tr><td><code>stosStudio.buildToolkitGraphics</code></td><td><code>true</code></td><td>Optional: before Run copies
+      the assets, let the STOS-Toolkit build the project's graphics. Needs a Toolkit folder and a
+      <code>stos-toolkit.json</code> in the project.</td></tr>
+    <tr><td><code>stosStudio.extensions</code></td><td>empty</td><td>The STOS extensions you use, picked from a list.
+      Completion, hover and the warnings then know their commands (chapter 7).</td></tr>
+    <tr><td><code>stosStudio.checkUnknownCommands</code></td><td><code>true</code></td><td>Warn when a statement starts
+      with a word that is not a known STOS command (chapter 8).</td></tr>
+    <tr><td><code>stosStudio.checkParameterCounts</code></td><td><code>true</code></td><td>Warn when a command gets too
+      few or too many values (chapter 8).</td></tr>
+    <tr><td><code>stosStudio.knownCommands</code></td><td>empty</td><td>Extra command words that STOS Studio does not
+      know but your STOS has; one word per entry, for example <code>wave</code>. They are not reported as unknown.</td></tr>
     <tr><td><code>stosStudio.stosFolder</code></td><td>empty</td><td>Your STOS folder (with <code>BASIC208.TOS</code>),
       copied onto a project's drive the first time you run it. Set with <i>Select STOS folder...</i></td></tr>
     <tr><td><code>stosStudio.machine</code></td><td><code>ste</code></td><td>The Atari Hatari emulates:
@@ -433,6 +500,14 @@ run</pre>
     <tr><td><b>Select TOS image...</b></td><td>Chooses the TOS ROM image.</td></tr>
     <tr><td><b>Select STOS folder...</b></td><td>Chooses your STOS folder.</td></tr>
     <tr><td><b>Select Toolkit folder...</b></td><td>Chooses the optional STOS-Toolkit folder.</td></tr>
+    <tr><td><b>Open sprite bank on this line (STOS-Toolkit)</b></td><td>Right-click a <code>load "x.MBK"</code> line:
+      opens that bank in the sprite editor.</td></tr>
+    <tr><td><b>Open workbench (STOS-Toolkit)</b></td><td>Starts the Toolkit's workbench on the project, or on the
+      picture or bank you right-click in the Explorer.</td></tr>
+    <tr><td><b>Build graphics (STOS-Toolkit)</b></td><td>Runs only the Toolkit's graphics build for the project.
+      Shown when the project has a <code>stos-toolkit.json</code>.</td></tr>
+    <tr><td><b>Show graphics status (STOS-Toolkit)</b></td><td>Lists which graphics items are built and which are out
+      of date, without building.</td></tr>
     <tr><td><b>Open sprite editor (STOS-Toolkit)</b></td><td>Starts the Toolkit's sprite editor. Only shown when a
       Toolkit folder is set. Also in the Explorer's right-click menu for <code>.mbk</code> and <code>.spr</code>.</td></tr>
   </table>
@@ -441,7 +516,8 @@ run</pre>
 <section>
   <h2>12. Error messages and what to do</h2>
   <p>The messages in the first table appear as red squiggles (hover to read them), in the Problems panel and in
-  the Build terminal. The second table shows messages from Run.</p>
+  the Build terminal. Yellow warnings (unknown command, number of values, loops) are in chapter 8. The second table
+  shows messages from Run.</p>
   <h3>Mistakes in your source</h3>
   <table>
     <tr><th>Message</th><th>What to do</th></tr>
@@ -518,6 +594,8 @@ run</pre>
     <li><b>STOS BASIC</b> and <b>STOS: The Game Creator</b> were created by Fran&ccedil;ois Lionet and Constantin
       Sotiropoulos (Mandarin Software / Jawx, 1988). The help texts in STOS Studio are written from the STOS User
       Guide and reference card in the author's own words.</li>
+    <li><b>Stephen Earl</b> added the commands of 15 popular STOS extensions (from his STOS Buddy program) and allowed
+      their use here. They were not reviewed by the author of STOS Studio but are expected to be right.</li>
     <li><b>Hatari</b> is the open-source Atari ST emulator that runs the programs.</li>
   </ul>
   <p>STOS, Atari and TOS belong to their respective owners. STOS Studio includes none of them: you provide your
