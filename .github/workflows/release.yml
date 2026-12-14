@@ -1,10 +1,17 @@
-# Runs when a tag like v0.1.0 is pushed: tests, builds the .vsix, creates a GitHub Release
+# Runs when a tag like v0.1.0 is pushed: tests, builds the .vsix, creates a GitHub Release,
 # publishes the same file to Open VSX (only if the OVSX_PAT secret exists) and to the VS Code Marketplace.
+# Run by hand (Actions > Release > Run workflow, with a tag name) it only publishes that tag to the Marketplace,
+# for when that last step failed.
 name: Release
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to publish to the VS Code Marketplace, e.g. v0.3.0'
+        required: true
 
 permissions:
   contents: write   # needed to create the release
@@ -15,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -22,14 +31,16 @@ jobs:
       - run: npm test
       - run: npm run package
       - name: Create GitHub Release
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release create "${{ github.ref_name }}" ./*.vsix --title "${{ github.ref_name }}" --generate-notes
       - name: Publish to Open VSX
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        if: env.OVSX_PAT != ''
+        if: github.event_name == 'push' && env.OVSX_PAT != ''
         run: npx --yes ovsx publish ./*.vsix -p "$OVSX_PAT"
       # No token: the Marketplace trusts this repo and workflow (policy in the publisher portal).
       - name: Publish to VS Code Marketplace
-        run: npx --yes @vscode/vsce publish --packagePath ./*.vsix --oidc
+        # @4: the vsce the project depends on (3.x, used by plain npx here) has no --oidc option
+        run: npx --yes @vscode/vsce@4 publish --packagePath ./*.vsix --oidc
